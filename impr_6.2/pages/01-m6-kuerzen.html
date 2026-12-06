@@ -1,0 +1,53 @@
+<article id="m6-kuerzen">
+  <p class="subject">Mathematik · Klasse 6</p>
+  <h2>Kürzen und Erweitern</h2>
+  <h3>Falsch</h3>
+  <ul>
+    <li>„2 und 3 haben keinen gemeinsamen Teiler.“ Sie haben den gemeinsamen Teiler 1. Vollständig gekürzt heißt, dass sie keinen gemeinsamen Teiler <em>größer als 1</em> haben.</li>
+    <li>Die Regel zum Erweitern nennt „dieselbe Zahl“ und schließt 0 nicht aus. Für diese Einführung gilt: Multipliziere Zähler und Nenner mit derselben positiven ganzen Zahl. Beim Kürzen teilst du beide durch einen gemeinsamen Teiler größer als 1.</li>
+  </ul>
+  <h3>Verwirrend</h3>
+  <ul>
+    <li>Mit Nenner 2 und Zähler 5 steht der Zählerregler auf 5, während die Grafik 2/2 zeigt. Lass beim Erweitern den Ausgangsbruch stehen und ändere nur die Unterteilung.</li>
+  </ul>
+  <section class="demo">
+    <h3>Gleiche Länge, andere Einteilung</h3>
+    <p>Teile jedes Drittel in gleich große Stücke. Die gestrichelte Linie markiert, wie weit die Färbung reicht.</p>
+    <fieldset>
+      <legend>Stücke je Drittel</legend>
+      <div class="controls">
+        <label class="choice"><input type="radio" name="factor" value="1"> 1</label>
+        <label class="choice"><input type="radio" name="factor" value="2" checked> 2</label>
+        <label class="choice"><input type="radio" name="factor" value="3"> 3</label>
+        <label class="choice"><input type="radio" name="factor" value="4"> 4</label>
+      </div>
+    </fieldset>
+    <div class="frac-stage" aria-hidden="true">
+      <div class="stable-edge"></div>
+      <div class="frac-row"><strong>Vorher · 2/3</strong><div class="bar" style="--units:3"><span class="filled"></span><span class="filled"></span><span></span></div></div>
+      <div class="frac-row"><strong data-fraction></strong><div class="bar" data-parts></div></div>
+    </div>
+    <p class="verdict numeric" role="status"></p>
+    <script>
+      (() => {
+        const demo = document.currentScript.closest('.demo');
+        const bar = demo.querySelector('[data-parts]');
+        const update = () => {
+          const k = Number(demo.querySelector('input:checked').value);
+          bar.style.setProperty('--units', 3 * k);
+          bar.replaceChildren(...Array.from({ length: 3 * k }, (_, i) => {
+            const piece = document.createElement('span');
+            piece.classList.toggle('filled', i < 2 * k);
+            piece.classList.toggle('group-end', (i + 1) % k === 0);
+            return piece;
+          }));
+          demo.querySelector('[data-fraction]').textContent = `Nachher · ${2 * k}/${3 * k}`;
+          demo.querySelector('[role=status]').textContent = `2 von 3 = ${2 * k} von ${3 * k} gleich großen Stücken. Beide Streifen sind gleich weit gefärbt.`;
+        };
+        demo.addEventListener('change', update);
+        update();
+      })();
+    </script>
+  </section>
+  <p><a href="https://lerntrainer.app/probe/#m6-kuerzen">Lernseite öffnen</a></p>
+</article>
