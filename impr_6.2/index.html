@@ -546,6 +546,83 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .12em; border-ra
     <li>Die Regel zu den Enden spricht pauschal von geradem Grad. Nichtnullkonstanten haben Grad 0, aber endliche Grenzwerte. Ergänze „Für Grad mindestens 1“ und zeig daneben f(x) = 2.</li>
     <li>Der Graph mit festem Sichtfenster ±5 soll das Verhalten im Unendlichen zeigen. Lass mit einem Zoom zwischen dem lokalen Graphen und der Fernansicht wechseln und unterstütze das mit einem qualitativen Pfeil je Seite.</li>
   </ul>
+  <section class="demo">
+    <h3>Welcher Term bestimmt die Enden?</h3>
+    <p>Wähle die höchste Potenz. Vergleiche den ganzen Graphen mit dem Verlauf des führenden Terms.</p>
+    <fieldset>
+      <legend>Führender Term</legend>
+      <div class="controls">
+        <button type="button" data-degree="3" aria-pressed="true">x³</button>
+        <button type="button" data-degree="-3" aria-pressed="false">−x³</button>
+        <button type="button" data-degree="4" aria-pressed="false">x⁴</button>
+        <button type="button" data-degree="-4" aria-pressed="false">−x⁴</button>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Sichtfenster</legend>
+      <div class="controls">
+        <label class="choice"><input type="radio" name="window" value="2" checked> Nah</label>
+        <label class="choice"><input type="radio" name="window" value="6"> Fern</label>
+      </div>
+    </fieldset>
+    <p><strong data-function></strong><br>Durchgezogen: ganze Funktion · gestrichelt: führender Term</p>
+    <canvas width="720" height="340" aria-hidden="true" style="width:100%;height:auto;background:white;border-radius:.6rem"></canvas>
+    <p class="verdict" role="status"></p>
+    <script>
+      (() => {
+        const demo = document.currentScript.closest('.demo');
+        const canvas = demo.querySelector('canvas');
+        const ctx = canvas.getContext('2d');
+        let degree = 3;
+        const draw = () => {
+          const n = Math.abs(degree);
+          const sign = Math.sign(degree);
+          const leading = x => sign * x ** n;
+          const polynomial = x => leading(x) - 3 * x + 1;
+          const range = Number(demo.querySelector('input:checked').value);
+          const high = range ** n + 3 * range + 2;
+          const {width: w, height: h} = canvas;
+          const y = value => h / 2 - value / high * (h / 2 - 12);
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = '#8199a0';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.moveTo(0, h / 2); ctx.lineTo(w, h / 2);
+          ctx.moveTo(w / 2, 0); ctx.lineTo(w / 2, h);
+          ctx.stroke();
+          ctx.fillStyle = '#172b37';
+          ctx.font = '22px system-ui';
+          ctx.fillText(`−${range}`, 10, h / 2 + 25);
+          ctx.fillText(`+${range}`, w - 45, h / 2 + 25);
+          for (const [fn, color, dash] of [[leading, '#a95818', [10, 8]], [polynomial, '#14515e', []]]) {
+            ctx.beginPath();
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = color;
+            ctx.setLineDash(dash);
+            ctx.moveTo(0, y(fn(-range)));
+            for (let pixel = 2; pixel <= w; pixel += 2) {
+              ctx.lineTo(pixel, y(fn((pixel / w * 2 - 1) * range)));
+            }
+            ctx.stroke();
+          }
+          const end = sign > 0 ? '+∞' : '−∞';
+          const left = n % 2 ? (sign > 0 ? '−∞' : '+∞') : end;
+          const sample = polynomial(range);
+          demo.querySelector('[data-function]').textContent = `f(x) = ${sign < 0 ? '−' : ''}x${n === 3 ? '³' : '⁴'} − 3x + 1`;
+          demo.querySelector('[role=status]').textContent = `Für x → −∞ gilt f(x) → ${left}. Für x → +∞ gilt f(x) → ${end}. Bei x = ${range} siehst du f(x) = ${sample} und den führenden Term ${leading(range)}.`;
+        };
+        const choices = [...demo.querySelectorAll('button')];
+        choices.forEach(button => button.onclick = () => {
+          degree = Number(button.dataset.degree);
+          choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+          draw();
+        });
+        demo.addEventListener('change', draw);
+        draw();
+      })();
+    </script>
+  </section>
   <p><a href="https://lerntrainer.app/probe/#m11-ganzrational">Lernseite öffnen</a></p>
 </article>
 
