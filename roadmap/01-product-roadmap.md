@@ -31,3 +31,6 @@ Rank by customer value/activation/retention, differentiation, learning impact, r
 - Specifically document iOS app intent, roles/device coverage, planned architecture if previously decided, current progress and prerequisites; compare distribution and billing implications. If unknown mark TBD. Include other platform plans only if evidence or explicitly labelled proposal.
 - Reconcile roadmap with current production/wip branches and already shipped features. Mark DONE only with source/commit and verification. Identify contradictions and present owner decisions needed. Update this document and commit a consolidated backlog to Lerntrainer_PM.
 - Provide prioritised roadmap for Pablo's approval before expanding implementation beyond Phase 1. First deliver baseline and UX prototypes; no Pro or pricing changes, platform build or new backend feature without separate approval.
+
+## Parallel workstream · public website V2
+Codex owns the isolated /v2/ evaluation site on codex/public-v2. [Design and baseline](../public-v2/design.md). Keep the homepage and private product on their existing release train. Claude owns lesson and core product work. Separate technical verification, simulated reviews, ChatGPT review and Pablo’s design decision. No homepage cutover, new analytics or commercial changes included.
