@@ -82,7 +82,8 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .12em; border-ra
 <a href="#e5-tobe">To be</a>
 <a href="#e5-do-does">Fragen und Verneinungen mit do und does</a>
 <a href="#e5-progressive">Present progressive</a>
-<a href="#e5-contrast">Simple present oder present progressive</a></nav>
+<a href="#e5-contrast">Simple present oder present progressive</a>
+<a href="#e5-frequency">Häufigkeitsadverbien</a></nav>
   </div>
 </header>
 <main class="wrap"><article id="m6-kuerzen">
@@ -462,6 +463,55 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .12em; border-ra
   <ul>
     <li>„Lisa ___ the piano very well“ kann eine allgemeine Fähigkeit oder eine gerade beobachtete Leistung beschreiben. Ergänze „She practises every day“ für die Fähigkeit oder „Listen!“ für den Augenblick.</li>
   </ul>
+</article>
+
+<article id="e5-frequency">
+  <p class="subject">Englisch · Klasse 5</p>
+  <h2>Häufigkeitsadverbien</h2>
+  <h3>Falsch</h3>
+  <ul>
+    <li>„She always is happy“ und „They usually are at home on Sundays“ werden als falsche Sätze bewertet. Diese Wortstellung kann zur Betonung natürlich sein. Frag nach der üblichen Position in einer neutralen Aussage.</li>
+  </ul>
+  <h3>Verwirrend</h3>
+  <ul>
+    <li>Die Skala zeigt für „often“ und „usually“ genaue Prozentmarken. Verwende eine Reihenfolge von „nie“ bis „immer“ ohne feste Grenzwerte für die Wörter dazwischen.</li>
+  </ul>
+  <section class="demo">
+    <h3>Wo sitzt das Adverb?</h3>
+    <fieldset>
+      <legend>Adverb wählen</legend>
+      <div class="controls">
+        <button type="button" lang="en" aria-pressed="false" data-adverb="always">always</button>
+        <button type="button" lang="en" aria-pressed="true" data-adverb="usually">usually</button>
+        <button type="button" lang="en" aria-pressed="false" data-adverb="sometimes">sometimes</button>
+        <button type="button" lang="en" aria-pressed="false" data-adverb="never">never</button>
+      </div>
+    </fieldset>
+    <div class="compare">
+      <div><strong>Mit Vollverb</strong><p lang="en" data-example="lexical"></p></div>
+      <div><strong>Mit <span lang="en">be</span></strong><p lang="en" data-example="be"></p></div>
+    </div>
+    <p class="verdict" role="status"></p>
+    <script>
+      (() => {
+        const demo = document.currentScript.closest('.demo');
+        const choices = [...demo.querySelectorAll('button')];
+        const meanings = { always: 'immer', usually: 'normalerweise', sometimes: 'manchmal', never: 'nie' };
+        const show = button => {
+          const word = button.dataset.adverb;
+          choices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+          for (const [type, start, end] of [['lexical', 'She ', ' reads after lunch.'], ['be', 'She is ', ' at home after lunch.']]) {
+            const highlight = document.createElement('mark');
+            highlight.textContent = word;
+            demo.querySelector(`[data-example="${type}"]`).replaceChildren(start, highlight, end);
+          }
+          demo.querySelector('[role=status]').textContent = `${word} = ${meanings[word]}. Im neutralen Satz steht es hier vor „reads“, aber nach „is“.`;
+        };
+        choices.forEach(button => button.onclick = () => show(button));
+        show(choices[1]);
+      })();
+    </script>
+  </section>
 </article>
 </main>
 </body>
