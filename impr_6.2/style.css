@@ -20,6 +20,8 @@ h1, h2, h3 { line-height: 1.16; text-wrap: balance; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.8rem); margin: .4em 0; letter-spacing: -.045em; }
 h2 { margin: .25em 0 .45em; font-size: clamp(1.7rem, 4vw, 2.45rem); letter-spacing: -.035em; }
 h3 { margin: 1.3em 0 .3em; font-size: 1.17rem; }
+.contents summary { cursor: pointer; min-height: 2.75rem; align-content: center; }
+.contents nav { padding-top: .5rem; }
 nav { display: flex; flex-wrap: wrap; gap: .55rem 1.25rem; }
 nav a { color: white; text-underline-offset: .23em; }
 a { color: var(--blue); }
