@@ -70,7 +70,8 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .12em; border-ra
   <div class="wrap">
     <a class="wordmark" href="https://lerntrainer.app/">Lerntrainer</a>
     <h1>Lernseiten · Audit 6.2</h1>
-    <nav aria-label="Lernseiten mit Befunden"><a href="#m6-kuerzen">Kürzen und Erweitern</a></nav>
+    <nav aria-label="Lernseiten mit Befunden"><a href="#m6-kuerzen">Kürzen und Erweitern</a>
+<a href="#d5-satzglieder">Satzglieder und Umstellprobe</a></nav>
   </div>
 </header>
 <main class="wrap"><article id="m6-kuerzen">
@@ -125,6 +126,64 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .12em; border-ra
     </script>
   </section>
   <p><a href="https://lerntrainer.app/probe/#m6-kuerzen">Lernseite öffnen</a></p>
+</article>
+
+<article id="d5-satzglieder">
+  <p class="subject">Deutsch · Klasse 5</p>
+  <h2>Satzglieder und Umstellprobe</h2>
+  <h3>Falsch</h3>
+  <ul>
+    <li>Vorspann und Umstell-Maschine setzen das ganze Prädikat auf Stelle 2. Beim Aussagesatz steht dort die <em>gebeugte Verbform</em>. Ein weiterer Teil kann am Satzende stehen, wie bei „Lisa <strong>hat</strong> ein Bild <strong>gemalt</strong>.“</li>
+  </ul>
+  <h3>Verwirrend</h3>
+  <ul>
+    <li>Der Knopf „Umstellen“ wählt die Reihenfolge. Lass das Kind selbst einen Block ins Vorfeld setzen und kennzeichne beide Teile des Prädikats gemeinsam. „Stelle 2“ meint die Position nach dem ersten Block, beispielsweise nach „Am Montag“.</li>
+    <li>Die Ersatzprobe und der Tipp zum Vermeiden von Wiederholungen verfolgen verschiedene Ziele. Zeig zuerst am selben Satz „Lisa malt <em>ein Bild</em>“ → „Lisa malt <em>es</em>“. Hier nimmt „es“ die Stelle der gesamten Wortgruppe ein.</li>
+  </ul>
+  <section class="demo">
+    <h3>Was steht am Anfang?</h3>
+    <fieldset>
+      <legend>Schiebe einen Block ins Vorfeld.</legend>
+      <div class="controls">
+        <button type="button" aria-pressed="true" data-first="0">Lisa</button>
+        <button type="button" aria-pressed="false" data-first="1">Am Montag</button>
+        <button type="button" aria-pressed="false" data-first="2">Ein Bild</button>
+      </div>
+    </fieldset>
+    <div class="sentence" aria-hidden="true"></div>
+    <p class="verdict" role="status"></p>
+    <script>
+      (() => {
+        const demo = document.currentScript.closest('.demo');
+        const blocks = ['Lisa', 'am Montag', 'ein Bild'];
+        const sentence = demo.querySelector('.sentence');
+        const buttons = [...demo.querySelectorAll('button')];
+        const render = first => {
+          buttons.forEach((button, index) => button.setAttribute('aria-pressed', String(index === first)));
+          const block = blocks[first];
+          const opening = block[0].toUpperCase() + block.slice(1);
+          const middle = blocks.filter((_, index) => index !== first);
+          const words = [opening, 'hat', ...middle, 'gemalt.'];
+          sentence.replaceChildren(...words.map((word, index) => {
+            const verbLabel = index === 1 ? 'gebeugtes Verb' : index === 4 ? 'zweiter Verbteil' : '';
+            const tile = document.createElement('span');
+            tile.className = verbLabel ? 'tile fixed' : 'tile';
+            tile.textContent = word;
+            if (verbLabel) {
+              const label = document.createElement('small');
+              label.textContent = verbLabel;
+              tile.append(label);
+            }
+            return tile;
+          }));
+          demo.querySelector('[role=status]').textContent = words.join(' ') + ' „hat“ steht nach dem ersten Block. „gemalt“ bleibt am Ende.';
+        };
+        buttons.forEach(button => button.addEventListener('click', () => render(Number(button.dataset.first))));
+        render(0);
+      })();
+    </script>
+  </section>
+  <p><a href="https://lerntrainer.app/probe/#d5-satzglieder">Lernseite öffnen</a></p>
 </article>
 </main>
 </body>
