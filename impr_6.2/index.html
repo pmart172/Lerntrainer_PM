@@ -666,6 +666,66 @@ mark { background: var(--accent); color: var(--ink); padding: 0 .12em; border-ra
     <li>Die Ersatzprobe nennt nur dieses und welches. Ergänze jenes als mögliche Probe beim Hinweiswort, etwa „Das da ist meins“ → „Jenes da ist meins.“ Zeig je ein Beispiel für Artikel, Relativpronomen und Hinweiswort.</li>
     <li>„dass steht meist nach einem Komma“ kann als Rechtschreibmerkmal missverstanden werden. Zeig zwei Gegenbeispiele nebeneinander, „Dass du kommst, freut mich“ und „Das Buch, das du liest, gefällt mir.“ Entscheidend ist die Funktion im Satz.</li>
   </ul>
+  <section class="demo">
+    <h3>Teste die Lücke</h3>
+    <p>Wähle einen Satz. Probiere ein Ersatzwort und achte darauf, ob der Satz noch passt.</p>
+    <fieldset>
+      <legend>Satz</legend>
+      <div class="controls">
+        <button type="button" data-sentence="0" aria-pressed="true">Fahrrad</button>
+        <button type="button" data-sentence="1" aria-pressed="false">Buch</button>
+        <button type="button" data-sentence="2" aria-pressed="false">Hoffnung</button>
+      </div>
+    </fieldset>
+    <p data-gap></p>
+    <fieldset>
+      <legend>Ersatzwort einsetzen</legend>
+      <div class="controls">
+        <button type="button" data-replace="dieses">dieses</button>
+        <button type="button" data-replace="welches">welches</button>
+        <button type="button" data-replace="">Keines passt</button>
+      </div>
+    </fieldset>
+    <p class="verdict" role="status"></p>
+    <script>
+      (() => {
+        const demo = document.currentScript.closest('.demo');
+        const sentences = [
+          { before: 'Ich mag ', after: ' Fahrrad.', word: 'dieses', correct: 'das', why: '„dieses“ begleitet das Nomen Fahrrad.' },
+          { before: 'Das Buch, ', after: ' du liest, ist spannend.', word: 'welches', correct: 'das', why: '„welches“ bezieht sich auf das Buch.' },
+          { before: 'Ich hoffe, ', after: ' du kommst.', word: '', correct: 'dass', why: '„dass“ leitet hier den Nebensatz ein.' }
+        ];
+        let chosen = 0;
+        const buttons = [...demo.querySelectorAll('[data-sentence]')];
+        const feedback = demo.querySelector('[role=status]');
+        const sentence = demo.querySelector('[data-gap]');
+        const display = word => {
+          const item = sentences[chosen];
+          const highlight = document.createElement('mark');
+          highlight.textContent = word || '___';
+          sentence.replaceChildren(item.before, highlight, item.after);
+        };
+        buttons.forEach(button => button.onclick = () => {
+          chosen = Number(button.dataset.sentence);
+          buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+          feedback.textContent = '';
+          display();
+        });
+        demo.querySelectorAll('[data-replace]').forEach(button => button.onclick = () => {
+          const item = sentences[chosen];
+          const word = button.dataset.replace;
+          if (word === item.word) {
+            display(item.correct);
+            feedback.textContent = `Hier steht „${item.correct}“. ${item.why}`;
+          } else {
+            display(word);
+            feedback.textContent = word ? `${sentence.textContent} Das passt hier nicht. Probiere weiter.` : 'Eines der Ersatzwörter passt. Probiere es aus.';
+          }
+        });
+        display();
+      })();
+    </script>
+  </section>
   <p><a href="https://lerntrainer.app/probe/#d4-dasdass">Lernseite öffnen</a></p>
 </article>
 
