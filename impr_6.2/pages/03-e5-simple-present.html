@@ -1,0 +1,74 @@
+<article id="e5-simple-present">
+  <p class="subject">Englisch · Klasse 5</p>
+  <h2>Simple present</h2>
+  <h3>Falsch</h3>
+  <ul>
+    <li>„Water boils at 100 °C“ steht unter Fakten, „die immer stimmen“. Die Temperatur gilt für reines Wasser bei normalem Luftdruck. Als Grammatikbeispiel passt „The Earth goes around the Sun.“</li>
+    <li>Die Regel „bei he, she und it bekommt das Verb ein -s“ steht ohne Geltungsbereich. Formuliere „Bei bejahten Aussagen mit den meisten Verben“ und zeige „She plays“, „She can play“ und „She is here“ als Abgrenzung.</li>
+  </ul>
+  <h3>Verwirrend</h3>
+  <ul>
+    <li>Die Tagesablauf-Übung zeigt jeweils nur eine Form. Mit zwei Sätzen nebeneinander sieht man direkt, wie sich das Verb ändert, und kann vor der Auflösung selbst entscheiden.</li>
+    <li>Der Hör-Check verlangt bei fehlender englischer Stimme, das unbekannte Wort selbst vorzulesen. Ein IPA- oder Laut-Hinweis zur Grundform ermöglicht die Aufgabe auch ohne Audio.</li>
+  </ul>
+  <section class="demo">
+    <h3>Was ändert sich bei Sam?</h3>
+    <fieldset>
+      <legend>Tätigkeit auswählen</legend>
+      <div class="controls">
+        <button type="button" data-activity="0" aria-pressed="true">play</button>
+        <button type="button" data-activity="1" aria-pressed="false">watch</button>
+        <button type="button" data-activity="2" aria-pressed="false">study</button>
+        <button type="button" data-activity="3" aria-pressed="false">have</button>
+      </div>
+    </fieldset>
+    <div class="compare">
+      <div><p lang="en" data-base></p></div>
+      <div><p lang="en" data-prompt></p></div>
+    </div>
+    <fieldset style="margin-top:1rem">
+      <legend>Welche Verbform passt in die Lücke?</legend>
+      <div class="controls" lang="en" data-answers></div>
+    </fieldset>
+    <p class="verdict" role="status"></p>
+    <script>
+      (() => {
+        const demo = document.currentScript.closest('.demo');
+        const examples = [
+          { base: 'play', stem: 'play', change: 's', rest: 'tennis.', options: ['play', 'plays', 'playes'], rule: 'Nach Vokal + y bleibt das y stehen. Du hängst -s an.' },
+          { base: 'watch', stem: 'watch', change: 'es', rest: 'TV.', options: ['watches', 'watchs', 'watch'], rule: 'Nach -ch hängst du -es an.' },
+          { base: 'study', stem: 'stud', change: 'ies', rest: 'English.', options: ['studys', 'study', 'studies'], rule: 'Nach Konsonant + y ersetzt du -y durch -ies.' },
+          { base: 'have', stem: '', change: 'has', rest: 'breakfast.', options: ['have', 'haves', 'has'], rule: 'Have ist unregelmäßig. Bei Sam verwendest du has.' }
+        ];
+        const prompt = demo.querySelector('[data-prompt]');
+        const feedback = demo.querySelector('[role=status]');
+        const show = index => {
+          const { base, stem, change, rest, options, rule } = examples[index];
+          demo.querySelector('[data-base]').textContent = `I ${base} ${rest}`;
+          prompt.textContent = `Sam ___ ${rest}`;
+          feedback.textContent = '';
+          demo.querySelectorAll('[data-activity]').forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+          demo.querySelector('[data-answers]').replaceChildren(...options.map(option => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.textContent = option;
+            button.onclick = () => {
+              if (option !== stem + change) {
+                feedback.textContent = 'Versuch es noch einmal. Sam lässt sich hier durch he ersetzen.';
+                return;
+              }
+              const mark = document.createElement('mark');
+              mark.textContent = change;
+              prompt.replaceChildren(`Sam ${stem}`, mark, ` ${rest}`);
+              feedback.textContent = `Richtig. ${rule}`;
+            };
+            return button;
+          }));
+        };
+        demo.querySelectorAll('[data-activity]').forEach(button => button.onclick = () => show(Number(button.dataset.activity)));
+        show(0);
+      })();
+    </script>
+  </section>
+  <p><a href="https://lerntrainer.app/probe/#e5-simple-present">Lernseite öffnen</a></p>
+</article>
