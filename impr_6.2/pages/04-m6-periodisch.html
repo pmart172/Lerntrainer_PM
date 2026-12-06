@@ -1,0 +1,75 @@
+<article id="m6-periodisch">
+  <p class="subject">Mathematik · Klasse 6</p>
+  <h2>Periodische Dezimalzahlen</h2>
+  <h3>Falsch</h3>
+  <ul>
+    <li>Die Divisions-Maschine zeigt höchstens acht Schritte. Bei 1/17 hat die Periode 16 Stellen. Die Anzeige behauptet, ein Rest wiederhole sich, obwohl der entscheidende Schritt fehlt.</li>
+    <li>Die Antwortoptionen mit Periodenstrich verwenden nur eine optische Überstreichung. So erscheinen „0,6“ und „0,6 mit Periode 6“ in der barrierefreien Beschriftung beide als „0,6“. Gib die Periode zusätzlich im zugänglichen Namen an. Das gilt auch für „0,09“.</li>
+  </ul>
+  <h3>Verwirrend</h3>
+  <ul>
+    <li>Das Rechenprotokoll nennt den wiederkehrenden Rest, zeigt aber seine erste Fundstelle bei einer Vorperiode nicht. Markiere beide Vorkommen und die Ziffern dazwischen.</li>
+  </ul>
+  <section class="demo">
+    <h3>Wann kommt derselbe Rest wieder?</h3>
+    <label>Bruch
+      <select data-ratio>
+        <option value="1/6">1/6</option>
+        <option value="1/11">1/11</option>
+        <option value="1/17">1/17</option>
+        <option value="3/8">3/8</option>
+      </select>
+    </label>
+    <button type="button" data-next>Eine Stelle weiter</button>
+    <button type="button" data-reset>Von vorn</button>
+    <p class="verdict numeric" role="status"></p>
+    <ol class="numeric"></ol>
+    <script>
+      (() => {
+        const demo = document.currentScript.closest('.demo');
+        const ratio = demo.querySelector('select');
+        const next = demo.querySelector('[data-next]');
+        const sequence = demo.querySelector('ol');
+        const status = demo.querySelector('[role=status]');
+        let remainder, divisor, digits, seen;
+        const reset = () => {
+          [remainder, divisor] = ratio.value.split('/').map(Number);
+          digits = [];
+          seen = new Map([[remainder, 0]]);
+          sequence.replaceChildren();
+          status.textContent = `Vor dem Komma steht 0. Der erste Rest ist ${remainder}.`;
+          next.disabled = false;
+        };
+        next.onclick = () => {
+          const previous = remainder;
+          const digit = Math.floor(previous * 10 / divisor);
+          remainder = previous * 10 % divisor;
+          digits.push(digit);
+          const step = document.createElement('li');
+          step.textContent = `Rest ${previous} → ${previous * 10} : ${divisor} → Ziffer ${digit}, Rest ${remainder}`;
+          sequence.append(step);
+          const decimal = '0,' + digits.join('');
+          if (!remainder) {
+            status.textContent = `${decimal}. Rest 0. Die Division endet.`;
+          } else if (seen.has(remainder)) {
+            const start = seen.get(remainder);
+            for (const row of [...sequence.children].slice(start)) {
+              const mark = document.createElement('mark');
+              mark.textContent = row.textContent;
+              row.replaceChildren(mark);
+            }
+            status.textContent = `${decimal}… Rest ${remainder} kommt erneut vor. Die markierten Stellen bilden die Periode ${digits.slice(start).join('')}.`;
+          } else {
+            seen.set(remainder, digits.length);
+            status.textContent = `${decimal}… Rest ${remainder}. Dieser Rest ist neu.`;
+            return;
+          }
+          next.disabled = true;
+        };
+        ratio.onchange = reset;
+        demo.querySelector('[data-reset]').onclick = reset;
+        reset();
+      })();
+    </script>
+  </section>
+</article>
