@@ -6,6 +6,9 @@ ball = re.search(r"motiv: '([^']*)'", (APP/'supabase/functions/_shared/thema.js'
 js = (js.replace('{{LOGO}}', uri(APP/'public/logo/lerntrainer-schriftzug.svg')).replace('{{LOGO_HELL}}', uri(APP/'public/logo/lerntrainer-schriftzug-hell.svg'))
         .replace('{{SYMBOL}}', uri(APP/'public/logo/lerntrainer-symbol.svg')).replace('{{KI_HEFT}}', uri(APP/'public/ki/heft.svg')).replace('{{KI_ARCADE}}', uri(APP/'public/ki/arcade.svg'))
         .replace('{{PFERDE_BILD}}', (R/'pferde-bild.svg').read_text().replace("'", '"').replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ', 1)).replace('{{FUSSBALL_BILD}}', (R/'fussball-bild.svg').read_text().replace("'", '"')).replace('{{BALL}}', ball.replace("'", '"')))
+wb = (APP/'src/welt-bilder.js').read_text()
+pico = re.search(r"pirat: '([^']*)'", wb).group(1); muenze = re.search(r"MUENZE = '([^']*)'", wb).group(1)
+js = js.replace('{{PICO}}', pico).replace('{{MUENZE}}', muenze)
 from PIL import Image
 import io, json
 BS = pathlib.Path('/home/claude/lerntrainer_pm/baseline')

@@ -65,3 +65,21 @@ Both reviewers recommend **navigation variant A** over B. Variant C was added af
 - A second review round on the fixed version and on variant C.
 - Real task tests with parents and children.
 - New items needing owner approval: parent light/dark setting, declining a design wish, the warning before leaving the homework chat, the desktop document preview beside the chat, the centre chat window (variant C).
+
+## Independent review 2 (owner-supplied, 9 Dec, night)
+
+**Scores:** parents 9.0, children 8.8, overall 8.9, against a target of 9.5.
+
+**Instructions:**
+- Parents A, children C.
+- The page-aware AI as a separate proposal.
+- Parent Heute order with status inside the child cards and a correct bell.
+- Child Heute: compact notices, action first, the picture inside the card, the same structure in every look.
+- Compact help in Lernen.
+- No mastery wording and no cross-subject percentage.
+- Adaptive forms.
+- Twelve missing states.
+- Consistent transitions.
+- Before-and-after screenshots.
+
+All of it was done in round 4; see README "Round 4" and `round4/index.html`. A third review round on the round-4 prototype has not run yet.

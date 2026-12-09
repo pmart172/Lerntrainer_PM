@@ -472,3 +472,103 @@ textarea.inp{min-height:88px;resize:vertical}
 .pnote b{display:block;color:var(--marker);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
 .aip .compose{position:sticky;bottom:-14px;background:var(--paper);padding:10px 0 4px;margin-top:12px}
 .fchip svg{width:16px;height:16px;vertical-align:-3px;margin-right:2px}
+/* ===== round 4 (independent review, 9 Dec) ===== */
+.toast .simb{font-size:11px;letter-spacing:.06em;text-transform:uppercase;opacity:.75;margin-right:4px}
+.btn.sm{min-height:34px;padding:4px 12px;font-size:14px}
+.btn.sm svg{width:15px;height:15px}
+.pill.red{background:var(--red-wash);color:var(--red)}
+.ic.red{background:var(--red-wash);color:var(--red)}
+/* parent Heute: calm state, status inside the child card */
+.card.calm{display:flex;gap:12px;align-items:center;margin-top:8px}
+.kproc{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 10px;border-radius:12px;background:var(--fill)}
+.kproc .spin{width:20px;height:20px;margin:0;flex:none}
+.kproc .ic{width:28px;height:28px;border-radius:8px;flex:none}.kproc .ic svg{width:16px;height:16px}
+.kproc .tx{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13.5px;line-height:1.3}
+.kproc .tx b{font-weight:650}.kproc .tx span{color:var(--ink-soft);font-size:12.5px}
+.kproc.err{background:var(--red-wash)}
+.bcard.err{box-shadow:inset 0 0 0 1.5px var(--red)}
+.li.off{opacity:.55}
+.li:disabled{cursor:default}
+/* forms */
+.fq{margin:0 0 16px}
+.fql{font-weight:650;font-size:15px;margin:0 2px 8px}
+.fixed{display:flex;align-items:center;gap:10px;background:var(--sheet);border-radius:14px;padding:10px 12px;border:var(--card-border)}
+.fixed .muted{flex:1}
+.card.fixedc{margin:0 0 16px;background:var(--blue-wash);border-color:transparent;box-shadow:none}
+.addrow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px dashed var(--line-strong);background:transparent;border-radius:var(--r);padding:12px 14px;color:inherit;margin:0 0 16px}
+.addrow>svg{width:22px;height:22px;color:var(--blue);flex:none}
+.addrow b{display:block}
+.hint{font-size:13.5px;color:var(--marker);background:var(--marker-wash);border-radius:10px;padding:8px 10px;margin:-6px 0 14px}
+.card.warnc{background:var(--marker-wash);border-color:transparent;box-shadow:none;margin:12px 0}
+.card.errc{background:var(--red-wash);border-color:transparent;box-shadow:none;margin:12px 0;color:var(--ink)}
+.card.warnc b svg,.card.errc b svg{width:17px;height:17px;vertical-align:-3px;margin-right:4px}
+.card.errc b svg{color:var(--red)}
+/* AI text set apart from measured numbers */
+.card.aic{background:var(--fill);box-shadow:none}
+.app[data-look=heft] .card.aic,.app[data-look=fussball] .card.aic{border-style:dashed}
+.list.compact .li{min-height:52px}
+.list.compact .badge-now{margin:0 6px 0 0}
+.lrow{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-top:10px;font-size:14.5px}
+.lrow small{display:block;color:var(--ink-soft);font-size:12.5px}
+/* child Heute: short head, compact notices, picture inside the learning card */
+.khead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.khead .h1{margin:0 0 2px;font-size:28px}
+.khead .cheer{margin:0}
+.kchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:48%}
+.chip.lv{background:var(--lime,#b8ff3c);color:#11111b;border-color:transparent;font-family:var(--f-pix,inherit)}
+.nlist{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.nrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:var(--card-border);background:var(--sheet);border-radius:14px;padding:8px 12px;color:inherit;min-height:52px}
+.nrow .ic{width:32px;height:32px;border-radius:10px;flex:none;background:var(--marker-wash);color:var(--marker)}
+.nrow .ic svg{width:18px;height:18px}
+.nrow .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.3}
+.nrow .tx b{font-size:15px}.nrow .tx span{font-size:13px;color:var(--ink-soft)}
+.nrow.ok .ic{background:var(--green-wash);color:var(--green)}
+.nrow.quiet{border-style:dashed;background:transparent;min-height:44px}
+.nrow.quiet .spin{width:22px;height:22px;margin:0 5px;flex:none}
+.app[data-look=arcade] .nrow{background:var(--sheet)}
+.nart{margin:-18px -18px 12px;height:118px;overflow:hidden;border-bottom:var(--card-border)}
+.nart svg{display:block;width:100%;height:100%}
+/* class 1–2 world (Piraten-Insel colours, always light, big targets) */
+.app[data-look=welt]{--paper:#fdf3dc;--sheet:#fff;--fill:#fbe9c6;--fill-2:#f3dcae;--line:#efd9ab;--line-strong:#d9bd85;--ink:#1d2340;--ink-soft:#56607a;--edge:#1d2340;
+  --blue:#1f6fd1;--blue-deep:#174f99;--blue-wash:#e4efff;--on-blue:#fff;--red:#c8372d;--red-wash:#fcebe9;--green:#1d6b42;--green-wash:#e6f5ec;--marker:#8a5200;--marker-wash:#fff1c9;--sun:#ffc93c;
+  --r:22px;--f-body:"Lexend",system-ui,sans-serif;--f-head:"Lexend",system-ui,sans-serif;--card-border:2px solid var(--edge);--card-shadow:3px 4px 0 var(--edge);--glass:rgba(253,243,220,.92);font-size:17px}
+.app[data-look=welt] .screen-bg{background:linear-gradient(#bfe6ff 0,#e9f6ff 160px,var(--paper) 320px)}
+.app[data-look=welt] .tab{font-size:13px;font-weight:700}.app[data-look=welt] .tab svg{width:30px;height:30px}
+.app[data-look=welt] .tab[aria-current=page]{color:var(--blue)}
+.wbrand{display:flex;align-items:center;gap:8px;font:800 17px var(--f-head);color:var(--ink)}
+.wbrand .pico svg{width:34px;height:34px;display:block}
+.wguide{display:flex;align-items:flex-end;gap:8px;margin:6px 0 14px}
+.wguide .pico svg{width:96px;height:96px;display:block}
+.wbubble{position:relative;flex:1;background:var(--sheet);border:var(--card-border);border-radius:20px 20px 20px 6px;padding:12px 48px 12px 14px;font-size:19px;font-weight:600;line-height:1.35}
+.wbubble p{margin:0}
+.say{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid var(--edge);background:var(--sun);color:var(--ink);flex:none}
+.say svg{width:22px;height:22px}
+.wbubble .say{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+.wnext{padding:18px}
+.wnext .ttl{font:800 27px/1.15 var(--f-head);margin:4px 0 14px}
+.btn.big{min-height:66px;font-size:23px;border-radius:20px}
+.coins{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.coins span svg{width:30px;height:30px;display:block}
+.week.big i{width:36px;height:36px}.week.big span{font-size:14px}
+.orte{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dev-tablet .orte,.dev-desktop .orte{grid-template-columns:repeat(3,1fr)}
+.ort{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;border:var(--card-border);box-shadow:var(--card-shadow);background:var(--sheet);border-radius:22px;padding:14px;color:inherit;min-height:140px}
+.ort .oi{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--oc);color:#fff;font:800 20px var(--f-head)}
+.ort b{font:800 18px/1.2 var(--f-head)}.ort span:last-child{font-size:13.5px;color:var(--ink-soft)}
+.bigcoin svg{width:64px;height:64px;display:block}
+/* tablet landscape */
+.frame.tablet.land{border-radius:30px}
+.dev-tablet.land .shell{grid-template-columns:96px 1fr}
+.dev-tablet.land .cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+/* proposal panel is visibly different */
+.aip.prop .aih{background:repeating-linear-gradient(-45deg,var(--sheet) 0 10px,var(--marker-wash) 10px 20px)}
+/* round 4 fixes after the layout checks */
+.dev-phone .simtag{top:auto;bottom:92px;right:auto;left:10px;transform:none;opacity:.9}
+.dev-phone .shell.flow~.simtag,.dev-phone .simtag:only-child{bottom:14px}
+.app[data-role=parent] .inp{background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line)}
+.cols .kids,.dev-tablet.land .kids{grid-template-columns:1fr}
+.w320 .khead .h1{font-size:24px}
+.w320 .weekgrid{grid-template-columns:40px repeat(7,1fr) 44px !important;gap:3px !important}
+.w320 .weekgrid .sumc .muted{display:none}
+.kidcard .meta{flex-wrap:wrap;column-gap:10px}
+.app[data-look=arcade] .chip.lv{background:#b8ff3c;color:#11111b;border-color:#b8ff3c}

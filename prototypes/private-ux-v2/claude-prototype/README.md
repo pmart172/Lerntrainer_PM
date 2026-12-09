@@ -64,3 +64,47 @@ Source: `src/` (`style.css`, `app.js`, `screens.js`, `page.html`, `build.py` rea
   - the legal texts (ki.html, Datenschutz `#ki`, Verzeichnis 14);
   - counting against the 300 questions a month.
   This is the general-purpose chat that spec §24 says needs separate approval. It also allows text-only homework questions.
+
+## Round 4 (independent review, 9 Dec, night)
+
+The review rated the prototype 9.0 (parents), 8.8 (children) and 8.9 overall, against a target of 9.5. It asked for refinements before any production coding; all ten points are in this round. Before-and-after screenshots for every significant change are in `round4/index.html`; it is also published as the artifact "Lerntrainer UX V2 – Runde 4, vorher und nachher".
+
+1. **Navigation.**
+   - Parents: variant A only.
+   - Children: variant C (centre button) is the default; A and B can still be switched on for comparison.
+   - Class 1–2 and plans without KI have no AI entry at all, and class 1–2 has no block wish.
+2. **Page-aware AI.** It is out of the UX redesign: the centre button opens only the help that exists today. The page-aware chat is still in the prototype behind the demo switch "KI zur Seite: Vorschlag zeigen", striped and labelled as a proposal. The separate proposal is in `../kontext-ki-vorschlag.md`; it covers context, instructions, privacy, gates, quota, cost, safeguards, lifecycle and devices.
+3. **Parent Heute.**
+   - Order: decisions → children → dates → week → subscription.
+   - Running and failed requests appear inside each child's card.
+   - The bell counts open decisions and goes down as they are resolved (approve or decline, next block or close goal, unlock or decline the design, retry).
+4. **Child Heute.**
+   - The greeting and points share one line, and only notices that need a tap sit above the learning step.
+   - The button comes right after the title, with the progress stamps below it, and the football picture is inside the learning card.
+   - The structure is the same in every look.
+   - The design notice comes from the request state, not from the look.
+5. **Lernen.** Continue → subjects and Lernseiten → blocks → a compact help list. The large help cards are gone.
+6. **Fortschritt.**
+   - "So sicher bist du" and the overall "% richtig" are gone.
+   - Every percentage now belongs to one exercise and comes with counts ("18 von 23 Antworten richtig").
+   - Measured results are labelled "gemessen", and the AI's reading sits in a separate section marked "KI" (child Fortschritt, Dein Block, parent Fortschritt and Auswertung).
+7. **Forms.**
+   - "Neuer Übungsblock" (parents) and "Block wünschen" (child) are each one adaptive form; anything already known is skipped.
+   - Values stay when you go back and return, and the summary and confirmation show what was actually typed.
+   - Materials are optional for blocks and required for homework help.
+8. **Missing states.** The demo bar has a **Zustand** switch:
+   - Parents: normal, nothing to decide, no child yet, too few blocks, block could not be created (with retry), upload fails, camera not allowed, plan Lernbereich, only a class-2 child.
+   - Child: normal, no block, wish waiting, block done with evaluation, class 2 (Piraten-Insel, read-aloud, big buttons, no AI, no blocks), plan without KI, camera not allowed, sending fails.
+   - Devices: "Tablet quer" added.
+9. **Technical quality.**
+   - State changes are consistent across screens: balance, bell, child cards, the block list and dates follow every decision.
+   - Every click that only simulates something shows a toast marked "Simuliert".
+   - `tools/flows.cjs` runs 8 end-to-end journeys with assertions; all pass.
+   - `tools/shot3.cjs` checks for page errors and horizontal overflow at 320 px, 390 px, tablet, tablet landscape and desktop; none found.
+10. **Approval.** Brand assets, colour tokens, fonts and the look mechanics are unchanged.
+
+Still open:
+- the owner's approval of the refined direction, and a decision on the page-aware AI proposal;
+- real task tests with parents and children;
+- dark mode for Heft;
+- the class-2 Einhorn world (only the Piraten-Insel is drawn).
