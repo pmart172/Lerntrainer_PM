@@ -1,0 +1,776 @@
+{
+ "created": "2026-12-09T20:53:31.914Z",
+ "screens": [
+  {
+   "id": "P02",
+   "file": "P02-heute-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P03",
+   "file": "P03-kinder-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P04",
+   "file": "P04-ziel-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P05",
+   "file": "P05-neuer-block-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P09",
+   "file": "P09-wunsch-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P13",
+   "file": "P13-design-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P14",
+   "file": "P14-abo-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P20",
+   "file": "P20-feedback-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P19",
+   "file": "P19-einstellungen-320-light.jpg",
+   "app": "parent",
+   "width": 320,
+   "scheme": "light"
+  },
+  {
+   "id": "P02",
+   "file": "P02-heute-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P03",
+   "file": "P03-kinder-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P04",
+   "file": "P04-ziel-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P05",
+   "file": "P05-neuer-block-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P09",
+   "file": "P09-wunsch-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P13",
+   "file": "P13-design-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P14",
+   "file": "P14-abo-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P20",
+   "file": "P20-feedback-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P19",
+   "file": "P19-einstellungen-390-light.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "light"
+  },
+  {
+   "id": "P02",
+   "file": "P02-heute-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P03",
+   "file": "P03-kinder-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P04",
+   "file": "P04-ziel-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P05",
+   "file": "P05-neuer-block-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P09",
+   "file": "P09-wunsch-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P13",
+   "file": "P13-design-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P14",
+   "file": "P14-abo-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P20",
+   "file": "P20-feedback-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P19",
+   "file": "P19-einstellungen-768-light.jpg",
+   "app": "parent",
+   "width": 768,
+   "scheme": "light"
+  },
+  {
+   "id": "P02",
+   "file": "P02-heute-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P03",
+   "file": "P03-kinder-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P04",
+   "file": "P04-ziel-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P05",
+   "file": "P05-neuer-block-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P09",
+   "file": "P09-wunsch-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P13",
+   "file": "P13-design-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P14",
+   "file": "P14-abo-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P20",
+   "file": "P20-feedback-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P19",
+   "file": "P19-einstellungen-1440-light.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "light"
+  },
+  {
+   "id": "P02",
+   "file": "P02-heute-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P03",
+   "file": "P03-kinder-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P04",
+   "file": "P04-ziel-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P05",
+   "file": "P05-neuer-block-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P09",
+   "file": "P09-wunsch-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P13",
+   "file": "P13-design-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P14",
+   "file": "P14-abo-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P20",
+   "file": "P20-feedback-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P19",
+   "file": "P19-einstellungen-390-dark.jpg",
+   "app": "parent",
+   "width": 390,
+   "scheme": "dark"
+  },
+  {
+   "id": "P02",
+   "file": "P02-heute-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P03",
+   "file": "P03-kinder-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P04",
+   "file": "P04-ziel-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P05",
+   "file": "P05-neuer-block-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P09",
+   "file": "P09-wunsch-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P13",
+   "file": "P13-design-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P14",
+   "file": "P14-abo-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P20",
+   "file": "P20-feedback-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "P19",
+   "file": "P19-einstellungen-1440-dark.jpg",
+   "app": "parent",
+   "width": 1440,
+   "scheme": "dark"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-heft-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "heft"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-heft-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "heft"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-heft-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "heft"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-heft-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "heft"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-heft-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "heft"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-heft-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "heft"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-heft-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "heft"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-heft-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "heft"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-heft-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "heft"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-heft-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "heft"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-heft-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "heft"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-heft-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "heft"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-heft-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "heft"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-heft-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "heft"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-heft-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "heft"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-heft-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "heft"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-heft-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "heft"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-heft-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "heft"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-heft-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "heft"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-heft-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "heft"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-arcade-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "arcade"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-arcade-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "arcade"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-arcade-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "arcade"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-arcade-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "arcade"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-arcade-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "arcade"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-arcade-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "arcade"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-arcade-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "arcade"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-arcade-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "arcade"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-arcade-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "arcade"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-arcade-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "arcade"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-arcade-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "arcade"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-arcade-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "arcade"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-arcade-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "arcade"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-arcade-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "arcade"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-arcade-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "arcade"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-arcade-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "arcade"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-arcade-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "arcade"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-arcade-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "arcade"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-arcade-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "arcade"
+  },
+  {
+   "id": "K14",
+   "file": "K14-mein-design-arcade-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "arcade"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-fussball-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "fussball"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-fussball-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "fussball"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-fussball-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "fussball"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-fussball-320.jpg",
+   "app": "kid",
+   "width": 320,
+   "look": "fussball"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-fussball-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "fussball"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-fussball-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "fussball"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-fussball-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "fussball"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-fussball-390.jpg",
+   "app": "kid",
+   "width": 390,
+   "look": "fussball"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-fussball-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "fussball"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-fussball-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "fussball"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-fussball-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "fussball"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-fussball-768.jpg",
+   "app": "kid",
+   "width": 768,
+   "look": "fussball"
+  },
+  {
+   "id": "K02",
+   "file": "K02-start-fussball-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "fussball"
+  },
+  {
+   "id": "K03",
+   "file": "K03-ziel-fussball-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "fussball"
+  },
+  {
+   "id": "K07",
+   "file": "K07-wunsch-fussball-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "fussball"
+  },
+  {
+   "id": "K10",
+   "file": "K10-hausaufgabe-fussball-1440.jpg",
+   "app": "kid",
+   "width": 1440,
+   "look": "fussball"
+  }
+ ],
+ "problems": []
+}

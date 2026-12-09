@@ -1,0 +1,24 @@
+e2e-kamera	PASS	6s	node test/e2e-kamera.cjs
+e2e-anfordern	PASS	5s	node test/e2e-anfordern.cjs
+e2e-wunsch	PASS	6s	node test/e2e-wunsch.cjs
+e2e-fotos	PASS	7s	node test/e2e-fotos.cjs
+e2e-ux	PASS	7s	node test/e2e-ux.cjs
+e2e-lernen	PASS	13s	node test/e2e-lernen.cjs
+e2e-hausaufgabe	PASS	16s	node test/e2e-hausaufgabe.cjs /home/claude/base/test-shots/hausaufgabe
+e2e-frag-uebung	PASS	12s	node test/e2e-frag-uebung.cjs /home/claude/base/test-shots/frag-uebung
+e2e-grundschule	PASS	7s	node test/e2e-grundschule.cjs /home/claude/base/test-shots/grundschule
+e2e-looks	PASS	10s	node test/e2e-looks.cjs /home/claude/base/test-shots/looks
+e2e-design	PASS	18s	node test/e2e-design.cjs /home/claude/base/test-shots/design
+e2e-design-eltern	PASS	9s	node test/e2e-design-eltern.cjs /home/claude/base/test-shots/design-eltern
+e2e-welten	FAIL rc=124	300s	node test/e2e-welten.cjs /home/claude/base/test-shots/welten
+shots-eltern	PASS	21s	node test/shots-eltern.cjs /home/claude/base/test-shots/eltern
+test:ocr	PASS	1s	npm run -s test:ocr
+test:crop	PASS	1s	npm run -s test:crop
+test:credits	PASS	0s	npm run -s test:credits
+test:rls	PASS	17s	npm run -s test:rls
+test:report	PASS	0s	npm run -s test:report
+test:auftraege	PASS	0s	npm run -s test:auftraege
+test:push	PASS	1s	npm run -s test:push
+test:trainer	PASS	0s	npm run -s test:trainer
+test:thema	PASS	15s	npm run -s test:thema
+DONE
