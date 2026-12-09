@@ -52,3 +52,15 @@ All screens re-arrange existing capabilities. Items that need a check or small n
 ## Status
 Round 1 (shell, Heute, variants), round 2 (all §37 screens plus P08 and P14) and the fixes from two independent simulated reviews are done — see `REVIEW.md`. Not a user test, not an approved design.
 Source: `src/` (`style.css`, `app.js`, `screens.js`, `page.html`, `build.py` reads logo, avatars, sample pictures and baseline screenshots from the app and PM repos).
+
+## Round 3 (owner feedback, 9 Dec, evening)
+- The four help choices (Hausaufgaben verstehen, Thema verstehen, Klassenarbeit, Aus Fehlern lernen) moved from the KI-Hilfe screen to **Lernen** ("Wobei brauchst du Hilfe?"). Heute links there ("Hilfe beim Lernen").
+- **KI-Hilfe is no longer a screen.** In every child variant it opens and closes one chat window: a normal tab in A, the round centre button in C, the floating button in B. The window has a text field and knows the page the child is on ("Ich sehe: …"). It greets with what it sees and offers questions about that page (Heute, Lernen, Dein Block, Fortschritt, Profil, Mein Design). Free text gets a placeholder answer in the prototype.
+- Homework help: the page shows the masked worksheet, and the chat window talks about it. On desktop they sit side by side. The chat stays until „Fertig“.
+- A and C now behave the same. Only the button differs.
+- **New, needs owner approval:** a page-aware chat on Heute, Lernen, the goal page, Fortschritt, Profil and Mein Design. Today the AI only answers on Lernseiten, in Übungen and in the homework help. Building it means:
+  - a new `frag` mode with device-built page context (goal, results, evaluation text; no name);
+  - prompt rules;
+  - the legal texts (ki.html, Datenschutz `#ki`, Verzeichnis 14);
+  - counting against the 300 questions a month.
+  This is the general-purpose chat that spec §24 says needs separate approval. It also allows text-only homework questions.

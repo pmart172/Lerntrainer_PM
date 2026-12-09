@@ -452,3 +452,23 @@ textarea.inp{min-height:88px;resize:vertical}
 .dev-desktop .aip{width:420px}
 .dev-desktop .shell.ai-open .main{margin-right:420px}
 .dev-desktop .shell.ai-open .kgrid{grid-template-columns:1fr}
+/* round 3 (owner, 9 Dec): help choices live in Lernen; KI-Hilfe opens a chat window that knows the page */
+.helpgrid{display:grid;gap:10px}
+.dev-tablet .helpgrid,.dev-desktop .helpgrid{grid-template-columns:1fr 1fr}
+.helpgrid .opt+.opt{margin-top:0}
+.tab.kit[aria-expanded=true]{color:var(--ink)}
+.tab.kit svg{width:25px;height:25px}
+.nav[aria-expanded=true]{background:var(--blue-wash);color:var(--blue);font-weight:650}
+.app[data-look=arcade] .nav[aria-expanded=true]{background:#b8ff3c1f;color:var(--lime)}
+.ctx{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--ink-soft);background:var(--fill);border-radius:12px;padding:8px 11px;margin:0 0 14px}
+.ctx svg{width:16px;height:16px;flex:none;margin-top:1px}
+.ctx b{color:var(--ink)}
+.msg.sim{font-style:italic;color:var(--ink-soft)}
+.aufg{display:block;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--paper);border:var(--card-border)}
+.aufg b{display:block;margin-bottom:8px}
+.aopts{display:flex;gap:8px;flex-wrap:wrap}
+.aufg small{display:block;color:var(--ink-soft);margin-top:8px;font-size:13px}
+.pnote{font-size:12.5px;line-height:1.45;color:var(--ink-soft);border:1.5px dashed var(--marker);border-radius:12px;padding:8px 11px;margin:14px 0 0}
+.pnote b{display:block;color:var(--marker);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:2px}
+.aip .compose{position:sticky;bottom:-14px;background:var(--paper);padding:10px 0 4px;margin-top:12px}
+.fchip svg{width:16px;height:16px;vertical-align:-3px;margin-right:2px}

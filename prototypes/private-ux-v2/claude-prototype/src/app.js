@@ -75,13 +75,13 @@ const w = k => W[S.look][k];
 const NAV = {
   parent: { A: [['heute', 'Heute', 'today'], ['kinder', 'Kinder', 'kids'], ['bloecke', 'Übungsblöcke', 'blocks', 'Blöcke'], ['fortschritt', 'Fortschritt', 'progress'], ['konto', 'Konto', 'account']],
             B: [['heute', 'Heute', 'today'], ['kinder', 'Kinder', 'kids'], ['abo', 'Abo & Blöcke', 'credits', 'Abo'], ['konto', 'Konto', 'account']] },
-  kid: { A: [['heute', 'Heute', 'today'], ['lernen', 'Lernen', 'learn'], ['hilfe', 'KI-Hilfe', 'spark'], ['fortschritt', 'Fortschritt', 'progress'], ['profil', 'Profil', 'profile']],
+  kid: { A: [['heute', 'Heute', 'today'], ['lernen', 'Lernen', 'learn'], ['*kit', 'KI-Hilfe', 'spark'], ['fortschritt', 'Fortschritt', 'progress'], ['profil', 'Profil', 'profile']],
          B: [['heute', 'Heute', 'today'], ['lernen', 'Lernen', 'learn'], ['fortschritt', 'Fortschritt', 'progress'], ['profil', 'Profil', 'profile']],
          C: [['heute', 'Heute', 'today'], ['lernen', 'Lernen', 'learn'], ['*ki', 'Fragen', 'spark'], ['fortschritt', 'Fortschritt', 'progress'], ['profil', 'Profil', 'profile']] }
 };
 /* which tab owns a sub screen */
 const OWNER = { parent: { start: 'heute', kind: 'kinder', ziel: 'kinder', neu: 'bloecke', freigabe: 'heute', auswertung: 'kinder', design: 'heute', abo: 'abo', material: 'bloecke' },
-                kid: { material: 'hilfe', chat: 'hilfe', wunsch: 'hilfe', ziel: 'lernen', design: 'profil' } };
+                kid: { material: 'lernen', chat: 'lernen', wunsch: 'lernen', ziel: 'lernen', design: 'profil' } };
 const navOf = r => NAV[r][S.nav] || NAV[r].A;
 const tabOf = () => { const r = S.role, s = S.scr[r], items = navOf(r).map(x => x[0]); if (items.includes(s)) return s;
   const h0 = (S.hist[r] || [])[0]; if (h0 && items.includes(h0)) return h0;
@@ -163,8 +163,7 @@ function kHeute() {
     '<p style="margin:10px 0 0;text-align:center"><button class="btn plain" style="min-height:36px;font-size:15px" data-go="ziel">' + w('block') + ' ansehen</button></p></section>';
   const entries = '<div class="grid2" style="margin-top:14px">' +
     '<button class="entry" data-go="lernen"><span class="ic">' + ic('learn') + '</span><b>Lernbereich</b><span>Erklärungen und Tests für Klasse 7 – zum Beispiel Prozentrechnung</span></button>' +
-    (S.nav !== 'B' ? '<button class="entry" ' + (S.nav === 'C' ? 'data-ai="open"' : 'data-tab="hilfe"') + '><span class="ic amber">' + ic('spark') + '</span><b>Lerntrainer fragen</b><span>Hausaufgaben verstehen, für eine Arbeit lernen, aus Fehlern lernen</span></button>'
-                   : '<button class="entry" data-go="wunsch"><span class="ic amber">' + ic('wish') + '</span><b>Block wünschen</b><span>Bald eine Arbeit? Wünsch dir Übungen zu deinen Themen</span></button>') + '</div>';
+    '<button class="entry" data-tab="lernen" data-scroll="hilfe"><span class="ic amber">' + ic('spark') + '</span><b>Hilfe beim Lernen</b><span>Hausaufgaben verstehen, für eine Arbeit lernen, aus Fehlern lernen</span></button></div>';
   const coming = '<div class="card" style="margin-top:14px;display:flex;gap:12px;align-items:flex-start"><span class="spin" role="img" aria-label="wird vorbereitet"></span><div><b>Neuer Block kommt bald</b><div class="muted small">Englisch · Unit 3 – Papa hat zugestimmt, deine Übungen werden vorbereitet. Du musst nicht warten.</div></div></div>';
   const week = '<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>' + w('week') + '</b><span class="muted small">an 2 von 7 Tagen</span></div>' +
     '<div class="week">' + DAYS.map((d, i) => '<span>' + d + '<i class="' + (K.week[i] ? 'y' : i === 2 ? 't' : '') + '">' + (K.week[i] ? ic('check') : '') + '</i></span>').join('') + '</div></div>';
@@ -175,18 +174,22 @@ function kHeute() {
 
 /* ======================= placeholders for screens built in the next step ======================= */
 const TITLES = { parent: { start: 'Willkommen (Einrichtung)', heute: 'Heute', kinder: 'Kinder', kind: 'Kind', ziel: 'Ziel', bloecke: 'Übungsblöcke', neu: 'Neuer Übungsblock', freigabe: 'Wunsch freigeben', auswertung: 'Auswertung', fortschritt: 'Fortschritt', abo: 'Abo & Übungsblöcke', design: 'Mein Design', konto: 'Konto' },
-                 kid: { heute: 'Heute', lernen: 'Lernen', hilfe: 'Lerntrainer fragen', material: 'Hausaufgabe zeigen', chat: 'Hausaufgaben-Hilfe', wunsch: 'Block wünschen', ziel: 'Dein Block', fortschritt: 'Fortschritt', profil: 'Profil', design: 'Mein Design', uebung: 'Übung' } };
+                 kid: { heute: 'Heute', lernen: 'Lernen', material: 'Hausaufgabe zeigen', chat: 'Deine Hausaufgabe', wunsch: 'Block wünschen', ziel: 'Dein Block', fortschritt: 'Fortschritt', profil: 'Profil', design: 'Mein Design', uebung: 'Übung' } };
 const placeholder = () => '<h1 class="h1" style="margin-top:8px">' + TITLES[S.role][S.scr[S.role]] + '</h1><div class="card placeholder"><p style="margin:0 0 6px;font-weight:600;color:var(--ink)">Dieser Bildschirm folgt im nächsten Schritt.</p><p style="margin:0">Der Prototyp zeigt zuerst Heute und die Navigation, damit du die Richtung entscheiden kannst.</p></div>';
 /*SCREENS*/
 const SCREENS = { parent: { heute: pHeute, kinder: pKinder, kind: pKind, bloecke: pBloecke, neu: pNeu, freigabe: pFreigabe, auswertung: pAuswertung, fortschritt: pFortschritt, abo: pAbo, design: pDesign, konto: pKonto, ziel: pZiel, start: pStart },
-  kid: { heute: kHeute, lernen: kLernen, hilfe: kHilfe, material: kMaterial, chat: kChat, wunsch: kWunsch, ziel: kZiel, fortschritt: kFortschritt, profil: kProfil, design: kDesign } };
+  kid: { heute: kHeute, lernen: kLernen, material: kMaterial, chat: kChat, wunsch: kWunsch, ziel: kZiel, fortschritt: kFortschritt, profil: kProfil, design: kDesign } };
 
 /* ======================= shell ======================= */
-const FLOWS = { parent: ['neu'], kid: ['material', 'chat', 'wunsch'] };
+const FLOWS = { parent: ['neu'], kid: ['material', 'wunsch'] };
 function shell(body) {
-  const r = S.role, items = navOf(r), cur = tabOf(), aiOpen = r === 'kid' && S.nav === 'C' && S.sub.ai;
-  const tabs = items.map(([id, l, i, sh]) => id === '*ki' ? '<button class="tab mid" data-ai="toggle" aria-expanded="' + !!aiOpen + '" aria-label="Lerntrainer fragen – Chat ' + (aiOpen ? 'schließen' : 'öffnen') + '"><span class="midb">' + (aiOpen ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' : kiav()) + '</span><span>' + (aiOpen ? 'Schließen' : 'Fragen') + '</span></button>' : '<button class="tab" data-tab="' + id + '"' + (cur === id ? ' aria-current="page"' : '') + (sh && S.narrow ? ' aria-label="' + l + '"' : '') + '>' + ic(i) + '<span>' + (sh && S.narrow ? sh : l) + '</span></button>').join('');
-  const navs = items.map(([id, l, i]) => id === '*ki' ? '<button class="nav" data-ai="toggle" aria-expanded="' + !!aiOpen + '"' + (aiOpen ? ' aria-current="true"' : '') + '>' + ic(i) + '<span>' + (S.dev === 'tablet' ? 'Fragen' : 'Lerntrainer fragen') + '</span></button>' : '<button class="nav" data-tab="' + id + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + ic(i) + '<span>' + l + '</span></button>').join('');
+  const r = S.role, items = navOf(r), cur = tabOf(), aiOpen = r === 'kid' && !!S.sub.ai;
+  const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const aiLbl = 'Lerntrainer KI – Chat zu dieser Seite ' + (aiOpen ? 'schließen' : 'öffnen');
+  const tabs = items.map(([id, l, i, sh]) => id === '*ki' ? '<button class="tab mid" data-ai="toggle" aria-expanded="' + aiOpen + '" aria-label="' + aiLbl + '"><span class="midb">' + (aiOpen ? X : kiav()) + '</span><span>' + (aiOpen ? 'Schließen' : 'Fragen') + '</span></button>'
+    : id === '*kit' ? '<button class="tab kit" data-ai="toggle" aria-expanded="' + aiOpen + '" aria-label="' + aiLbl + '">' + (aiOpen ? X : ic(i)) + '<span>' + (aiOpen ? 'Schließen' : l) + '</span></button>'
+    : '<button class="tab" data-tab="' + id + '"' + (cur === id ? ' aria-current="page"' : '') + (sh && S.narrow ? ' aria-label="' + l + '"' : '') + '>' + ic(i) + '<span>' + (sh && S.narrow ? sh : l) + '</span></button>').join('');
+  const navs = items.map(([id, l, i]) => id[0] === '*' ? '<button class="nav" data-ai="toggle" aria-expanded="' + aiOpen + '" aria-label="' + aiLbl + '">' + ic(i) + '<span>' + (id === '*kit' ? l : S.dev === 'tablet' ? 'Fragen' : 'Lerntrainer fragen') + '</span></button>' : '<button class="nav" data-tab="' + id + '"' + (cur === id ? ' aria-current="page"' : '') + '>' + ic(i) + '<span>' + l + '</span></button>').join('');
   const bellS = r === 'parent' ? '<button class="icbtn" data-tab="heute" aria-label="Offene Entscheidungen: ' + acts().length + '" style="margin-left:auto">' + ic('bell') + (acts().length ? '<span class="dot">' + acts().length + '</span>' : '') + '</button>' : '';
   let side = '<nav class="side" aria-label="Hauptmenü"><div class="brand" style="display:flex;align-items:center">' + (S.dev === 'tablet' ? '<img class="logo" style="height:28px" alt="Lerntrainer" src="{{SYMBOL}}">' : logo() + bellS) + '</div>' + (S.dev === 'tablet' ? bellS.replace('margin-left:auto', 'margin:0 auto 6px') : '') + navs;
   if (r === 'parent') side += '<p class="lbl">Kinder</p>' + Object.keys(KIDS).map(k => '<button class="nav only-desk" data-go="kind" data-kid="' + k + '">' + av(k, 'sm') + '<span>' + KIDS[k].name + '</span></button>').join('') +
@@ -196,7 +199,7 @@ function shell(body) {
   const bell = r === 'parent' ? '<button class="icbtn" data-tab="heute" aria-label="Offene Entscheidungen: ' + ACTIONS.length + '">' + ic('bell') + (ACTIONS.length ? '<span class="dot">' + ACTIONS.length + '</span>' : '') + '</button>' : '';
   const flow = S.dev === 'phone' && (FLOWS[r] || []).includes(S.scr[r]);
   const top = '<header class="topbar">' + (r === 'kid' && S.look === 'arcade' ? '<b style="font:700 15px var(--f-pix);color:var(--lime);letter-spacing:.08em">LERNTRAINER</b>' : logo()) + '<span class="sp"></span>' + bell + '</header>';
-  const fab = r === 'kid' && S.nav === 'B' && ['heute', 'lernen', 'fortschritt'].includes(S.scr.kid) ? '<button class="fab" data-go="hilfe">' + kiav() + 'Lerntrainer fragen</button>' : '';
+  const fab = r === 'kid' && S.nav === 'B' && !aiOpen && !flow ? '<button class="fab" data-ai="toggle" aria-expanded="false" aria-label="' + aiLbl + '">' + kiav() + 'Lerntrainer fragen</button>' : '';
   return '<div class="shell' + (flow ? ' flow' : '') + (aiOpen ? ' ai-open' : '') + '">' + side + '<div class="main screen-bg">' + top + '<main class="page">' + body + '</main></div></div>' + (aiOpen ? aiPanel() : '') + (flow ? '' : '<nav class="tabbar" aria-label="Hauptmenü">' + tabs + '</nav>') + fab + '<span class="simtag" aria-hidden="true">Beispieldaten</span>';
 }
 
@@ -215,6 +218,7 @@ function render() {
   const keep = scr.querySelector('.main') ? scr.querySelector('.main').scrollTop : 0;
   scr.innerHTML = app;
   if (S.keepScroll) { const m = scr.querySelector('.main'); if (m) m.scrollTop = keep; } S.keepScroll = false;
+  const aib = scr.querySelector('.aib'); if (aib && S.sub.aiEnd) aib.scrollTop = aib.scrollHeight; S.sub.aiEnd = false;
   fit(); syncDemo(); save();
 }
 function renderBefore(r, s) {
@@ -253,7 +257,11 @@ document.querySelector('.demo').addEventListener('click', e => {
   S.toast = null; render();
 });
 document.getElementById('jump').addEventListener('change', e => { S.hist[S.role] = []; resetFlow(e.target.value); delete S.sub.sheet; S.scr[S.role] = e.target.value; S.toast = null; render(); });
+document.getElementById('screen').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && e.target.closest('.aip textarea')) { e.preventDefault(); const b = document.querySelector('#screen .aip [data-ai=send]'); if (b) b.click(); } });
 document.getElementById('note').addEventListener('click', e => { if (e.target.closest('button')) { S.note = false; syncDemo(); save(); } });
+/* scroll the app page (not the demo page) to an element; the frame is scaled, so divide by the scale */
+function scrollToId(id) { const m = document.querySelector('#screen .main'), el = document.getElementById(id); if (!m || !el) return;
+  const k = m.getBoundingClientRect().height / m.offsetHeight || 1; m.scrollTop += (el.getBoundingClientRect().top - m.getBoundingClientRect().top) / k - 8; }
 let tT;
 const parseV = v => v === 'true' ? true : v === 'false' ? false : v === '' ? undefined : /^\d+$/.test(v) ? +v : v;
 const flash = msg => { S.toast = msg; S.keepScroll = true; render(); clearTimeout(tT); tT = setTimeout(() => { S.toast = null; S.keepScroll = true; render(); }, 2800); };
@@ -266,15 +274,18 @@ document.getElementById('screen').addEventListener('click', e => {
   if (e.target.dataset && e.target.dataset.scrim) { delete S.sub.sheet; S.keepScroll = true; render(); return; }
   const lk = e.target.closest('[data-set-look]'); if (lk) { S.look = lk.dataset.setLook; S.keepScroll = true; render(); return; }
   const ai = e.target.closest('[data-ai]');
-  if (ai) { const v = ai.dataset.ai; delete S.sub.sheet;
-    if (v === 'toggle') { S.sub.ai = !S.sub.ai; if (S.sub.ai && !S.sub.aiv) S.sub.aiv = S.sub.haChat ? 'chat' : 'hub'; }
-    else if (v === 'open') { S.sub.ai = true; S.sub.aiv = S.sub.haChat ? 'chat' : 'hub'; }
+  if (ai) { const v = ai.dataset.ai, pg = S.scr.kid; delete S.sub.sheet;
+    if (v === 'toggle') S.sub.ai = !S.sub.ai;
+    else if (v === 'open') S.sub.ai = true;
     else if (v === 'close') S.sub.ai = false;
-    else if (v === 'end') { S.sub.ai = false; S.sub.haChat = false; S.sub.aiv = 'hub'; }
-    else S.sub.aiv = v;
+    else if (v === 'end') { S.sub.ai = false; S.sub.haChat = false; if (pg === 'chat') { S.scr.kid = 'lernen'; S.hist.kid = []; } }
+    else if (v.startsWith('q:')) { const c = S.sub.conv || (S.sub.conv = {}); (c[pg] || (c[pg] = [])).push(+v.slice(2)); S.sub.aiEnd = true; }
+    else if (v === 'send') { const ta = document.querySelector('#screen .aip textarea'), tx = ta && ta.value.trim(); if (!tx) return;
+      const c = S.sub.conv || (S.sub.conv = {}); (c[pg] || (c[pg] = [])).push(tx); S.sub.aiEnd = true; }
     S.keepScroll = true; render(); return; }
   const bk = e.target.closest('[data-back]');
   if (bk) { const r = S.role; delete S.sub.sheet; S.scr[r] = S.hist[r].pop() || bk.dataset.back; S.toast = null; render(); return; }
+  const sc = e.target.closest('[data-scroll]'); if (sc && !sc.dataset.tab && !sc.dataset.go) { scrollToId(sc.dataset.scroll); return; }
   const t = e.target.closest('[data-tab],[data-go],[data-toast],[data-sub]'); if (!t || t.disabled) return;
   if (t.dataset.kid && KIDS[t.dataset.kid]) S.kid = t.dataset.kid;
   if (t.dataset.pre) t.dataset.pre.split(';').forEach(x => { const [k, v] = x.split(':'); S.sub[k] = parseV(v); });
@@ -289,8 +300,9 @@ document.getElementById('screen').addEventListener('click', e => {
   }
   const to = t.dataset.tab || t.dataset.go;
   if (to === 'uebung') return flash('Öffnet die bestehende Übung (Lern-Engine bleibt unverändert).');
-  if (S.role === 'kid' && S.nav === 'C' && to === 'chat') { S.sub.ai = true; S.sub.aiv = 'chat'; S.sub.haChat = true; S.scr.kid = S.hist.kid[0] || 'heute'; S.hist.kid = []; render(); return; }
-  if (S.role === 'kid' && S.nav === 'C' && !t.dataset.tab) S.sub.ai = false;
+  if (S.role === 'kid' && to === 'chat') { S.sub.haChat = true; S.sub.ai = true; S.scr.kid = 'chat'; S.hist.kid = []; render(); return; }
+  /* the chat window follows the page on desktop; on phone and tablet a new page closes it so the page is visible */
+  if (S.role === 'kid' && (!t.dataset.tab || S.dev !== 'desktop')) S.sub.ai = false;
   delete S.sub.sheet; resetFlow(to);
   const R = S.role; if (t.dataset.tab) S.hist[R] = []; else if (to !== S.scr[R]) { S.hist[R].push(S.scr[R]); if (S.hist[R].length > 12) S.hist[R].shift(); }
   if (t.dataset.tab === 'kinder' || t.dataset.tab === 'heute') S.sub.kt = 'uebersicht';
@@ -298,7 +310,9 @@ document.getElementById('screen').addEventListener('click', e => {
   else if (S.role === 'parent' && S.nav === 'B' && to === 'fortschritt') { S.scr.parent = 'kind'; S.sub.kt = 'auswertungen'; }
   else S.scr[S.role] = to;
   S.toast = null; render();
+  if (t.dataset.scroll) scrollToId(t.dataset.scroll);
   if (t.dataset.done) flash(t.dataset.done);
 });
+if (S.scr.kid === 'hilfe') S.scr.kid = 'lernen';
 render();
 }
