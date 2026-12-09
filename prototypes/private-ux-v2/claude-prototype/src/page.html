@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lerntrainer UX V2 Prototyp</title>
+<meta name="claude:search" content="Klickbarer Prototyp der Lerntrainer-App für Eltern und Kinder, in Handy-, Tablet- und Desktop-Rahmen. Oben wählt man Rolle, Gerät, Look und Navigationsvariante; im Rahmen klickt man sich durch die Bildschirme wie in einer echten App. Simulierte Beispieldaten, ruhiger Apple-ähnlicher Elternbereich und Heft-, Arcade- oder Fußball-Look für Kinder.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5.3.0/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5.3.0/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5.3.0/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/lexend@5.3.0/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/caveat@5.3.0/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.3.0/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.3.0/700.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.3.0/900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5.3.0/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/silkscreen@5.3.0/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/saira-condensed@5.3.0/700.css">
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<header class="demo" id="demo" aria-label="Prototyp-Steuerung (nicht Teil der App)">
+  <div class="ttl">Lerntrainer · UX V2 Prototyp <span class="sim">Simulierte Daten</span></div>
+  <div class="grp"><span>Rolle</span><div class="dseg"><button data-set="role:parent">Eltern</button><button data-set="role:kid">Kind</button></div></div>
+  <div class="grp"><span>Gerät</span><div class="dseg"><button data-set="dev:narrow">320</button><button data-set="dev:phone">Handy</button><button data-set="dev:tablet">Tablet</button><button data-set="dev:desktop">Desktop</button></div></div>
+  <div class="grp" id="lookgrp"><span>Look</span><div class="dseg"><button data-set="look:heft">Heft</button><button data-set="look:arcade">Arcade</button><button data-set="look:fussball">Mein Design: Fußball</button></div></div>
+  <div class="grp" id="schemegrp"><span>Modus</span><div class="dseg"><button data-set="scheme:light">Hell</button><button data-set="scheme:dark">Dunkel</button></div></div>
+  <div class="grp"><span>Navigation</span><div class="dseg"><button data-set="nav:A">Variante A</button><button data-set="nav:B">Variante B</button></div></div>
+  <div class="grp"><span>Bildschirm</span><select id="jump" aria-label="Bildschirm wählen"></select></div>
+  <div class="grp"><div class="dseg"><button data-set="zoom:fit">Einpassen</button><button data-set="zoom:full">100 %</button></div></div>
+</header>
+<div class="stage" id="stage"><div class="scaler" id="scaler"><div class="frame phone" id="frame"><div class="screen" id="screen"></div></div></div></div>
+<aside class="note" id="note"><button aria-label="Hinweis schließen">×</button><b>Prototyp, keine echte App.</b> Beispielfamilie mit erfundenen Daten. Klicks führen nur durch die Bildschirme – nichts wird gespeichert, gekauft oder gesendet. Farben, Schriften, Logo und Symbole stammen aus der App (Stand e890af2).</aside>
+<script>
+const dh = () => document.documentElement.style.setProperty('--demo-h', document.getElementById('demo').offsetHeight + 'px'); dh(); new ResizeObserver(dh).observe(document.getElementById('demo'));
+</script>
+<script>
+{{JS}}
+</script>
+</body>
+</html>

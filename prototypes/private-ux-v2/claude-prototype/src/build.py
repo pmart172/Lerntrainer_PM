@@ -1,0 +1,10 @@
+import base64, re, pathlib
+R = pathlib.Path('/home/claude/proto'); APP = pathlib.Path('/home/claude/learntrainer')
+def uri(p, mime='image/svg+xml'): return 'data:' + mime + ';base64,' + base64.b64encode(pathlib.Path(p).read_bytes()).decode()
+css = (R/'src/style.css').read_text(); js = (R/'src/app.js').read_text()
+ball = re.search(r"motiv: '([^']*)'", (APP/'supabase/functions/_shared/thema.js').read_text().split('fussball: {')[1]).group(1)
+js = (js.replace('{{LOGO}}', uri(APP/'public/logo/lerntrainer-schriftzug.svg')).replace('{{LOGO_HELL}}', uri(APP/'public/logo/lerntrainer-schriftzug-hell.svg'))
+        .replace('{{SYMBOL}}', uri(APP/'public/logo/lerntrainer-symbol.svg')).replace('{{KI_HEFT}}', uri(APP/'public/ki/heft.svg')).replace('{{KI_ARCADE}}', uri(APP/'public/ki/arcade.svg'))
+        .replace('{{FUSSBALL_BILD}}', (R/'fussball-bild.svg').read_text().replace("'", '"')).replace('{{BALL}}', ball.replace("'", '"')))
+html = (R/'src/page.html').read_text().replace('{{CSS}}', css).replace('{{JS}}', js)
+(R/'dist/index.html').write_text(html); print(len(html), 'bytes')
