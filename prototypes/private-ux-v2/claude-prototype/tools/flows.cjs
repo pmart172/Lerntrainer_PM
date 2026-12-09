@@ -61,7 +61,7 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
 
   // 6 child: wish fails, keeps everything, second send works
   p = await open({ role: 'kid', sc: { parent: 'normal', kid: 'upload' }, scr: { parent: 'heute', kid: 'lernen' } });
-  await c(p, '.compact [data-pre="wz:arbeit"]'); await c(p, '[data-sub="wf:Deutsch"]'); await p.fill('#screen [data-f=wt]', 'Kommas'); await p.fill('#screen [data-f=wn]', 'das mit dass check ich nicht');
+  await c(p, '.htiles [data-pre="wz:arbeit"]'); await c(p, '[data-sub="wf:Deutsch"]'); await p.fill('#screen [data-f=wt]', 'Kommas'); await p.fill('#screen [data-f=wn]', 'das mit dass check ich nicht');
   ok(!(await p.$eval('#screen [data-call=submitWunsch]', e => e.disabled)), 'send enabled once text is long enough');
   await c(p, '[data-call=submitWunsch]'); t = await txt(p); ok(t.includes('Senden hat nicht geklappt') && t.includes('das mit dass check ich nicht'), 'send failure keeps the text');
   await c(p, '.errc [data-call=submitWunsch]'); t = await txt(p); ok(t.includes('Dein Wunsch ist unterwegs') && t.includes('Deutsch · Kommas'), 'sent view shows the real wish');
@@ -74,6 +74,16 @@ const fails = []; const ok = (c, m) => { if (!c) fails.push(m); };
   t = await txt(p); ok(t.includes('Deine Hausaufgabe') && t.includes('Ich komme bei 3b nicht weiter'), 'homework page with chat window');
   await c(p, '.aip [data-sub="sheet:chatende"]'); await c(p, '.sheet [data-ai=end]'); t = await txt(p); ok(t.includes('Lernen') && !t.includes('Deine Hausaufgabe läuft'), 'ending returns to Lernen');
   await p.close();
+
+  // 7b centre button: page-aware Lerntrainer, answers carry buttons that open screens
+  p = await open({ role: 'kid' });
+  await c(p, '.tabbar [data-ai=toggle]'); t = await txt(p); ok(t.includes('Ich sehe: Heute'), 'centre button knows the page');
+  await c(p, '.aip [data-ai="q:0"]'); t = await txt(p); ok(t.includes('Eine pro Tag reicht'), 'chip answer shown');
+  await c(p, '.aip .kiacts [data-go=uebung]'); ok(!(await p.$('#screen .aip')), 'action opens the screen and closes the window');
+  await c(p, '.tabbar [data-tab=lernen]'); t = await txt(p); ok(t.includes('Wobei brauchst du Hilfe?'), 'help menu lives in Lernen');
+  await c(p, '.tabbar [data-ai=toggle]'); ok((await txt(p)).includes('Ich sehe: Lernen'), 'context follows the page');
+  await p.close();
+  p = await open({ role: 'kid', sc: { parent: 'normal', kid: 'keinblock' } }); await c(p, '.tabbar [data-ai=toggle]'); ok((await txt(p)).includes('keinen Übungsblock'), 'context follows the state'); await p.close();
 
   // 8 eligibility: no AI button for class 2 and plans without AI
   for (const sc of ['klein', 'nurlern']) { p = await open({ role: 'kid', sc: { parent: 'normal', kid: sc } }); ok(!(await p.$('#screen [data-ai=toggle]')), 'no AI entry for ' + sc); ok(!(await p.$('#screen [data-go=material]')), 'no homework help for ' + sc); await p.close(); }

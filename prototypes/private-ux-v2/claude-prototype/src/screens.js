@@ -322,14 +322,17 @@ function kLernen() {
   if (sc === 'fertig') rows.push(row('ziel', sic('Mathe'), 'Mathe · Brüche und Prozentrechnung', 'alle 5 geschafft · Auswertung ist da'));
   if (sc === 'wartet') rows.push(row('wunsch', sic('Deutsch'), 'Deutsch · Kommas und das/dass', 'Dein Wunsch wartet auf Papa').replace('data-go="wunsch"', 'data-go="wunsch" data-pre="wsent:true"'));
   const blocks = rows.length ? '<div class="list">' + rows.join('') + '</div>' : '<div class="card muted small">Gerade hast du keinen Übungsblock. Wünsch dir einen – zum Beispiel vor der nächsten Arbeit.</div>';
+  const tile = (attr, icon, cls, t, x, b) => '<button class="htile" ' + attr + '><span class="ic ' + cls + '">' + ic(icon) + '</span><b>' + t + '</b><small>' + x + '</small>' + b + '</button>';
   const now = '<span class="badge-now go">sofort</span>', wait = '<span class="badge-now wait">Papa gibt frei</span>';
-  const h = (attr, icon, t, b) => '<button class="li" ' + attr + '>' + icb(icon) + '<span class="tx"><span class="t">' + t + '</span></span>' + b + CHEV + '</button>';
-  const help = '<div class="list compact">' + (aiOK() ? h('data-go="material"', 'camera', 'Hausaufgabe verstehen', now) : '') + h('data-go="wunsch" data-pre="wz:arbeit"', 'cal', 'Für eine Klassenarbeit lernen', wait) + h('data-go="wunsch" data-pre="wz:fehler"', 'fix', 'Aus Fehlern lernen', wait) + '</div>';
-  const body = sec('Weiterlernen') + resume +
+  const help = '<div id="hilfe" style="scroll-margin-top:10px">' + sec('Wobei brauchst du Hilfe?') + '</div><div class="htiles">' +
+    (aiOK() ? tile('data-go="material"', 'camera', 'amber', 'Hausaufgaben verstehen', 'Foto der Aufgabe', now) : '') +
+    tile('data-scroll="lernbereich"', 'learn', '', 'Thema verstehen', 'Lernseiten mit Test', now) +
+    tile('data-go="wunsch" data-pre="wz:arbeit"', 'cal', '', 'Für eine Arbeit lernen', '5 Übungen zu deinen Themen', wait) +
+    tile('data-go="wunsch" data-pre="wz:fehler"', 'fix', 'green', 'Aus Fehlern lernen', 'nach einer Arbeit', wait) + '</div>';
+  const body = sec('Weiterlernen') + resume + help +
     '<div id="lernbereich" style="scroll-margin-top:10px">' + sec('Fächer und Lernseiten', '<span class="muted small" style="margin-left:auto">Klasse 7 · Hessen</span>') + '</div><p class="muted small" style="margin:-4px 2px 10px"><span style="color:var(--green);font-weight:700">●</span> freigeschaltet bis 9. Januar · 3 Tests gemacht</p>' + subj +
     sec('Deine Übungsblöcke', '<button class="more" data-go="wunsch">Block wünschen</button>') + blocks +
-    '<div id="hilfe" style="scroll-margin-top:10px">' + sec('Hilfe vom Lerntrainer') + '</div>' + help +
-    (aiOK() ? '<p class="info">' + ic('spark') + '<span>Auf jeder Lernseite und in jeder Übung kannst du den Lerntrainer direkt fragen – dann sieht er die Aufgabe.</span></p>' : '');
+    (aiOK() ? '<p class="info">' + ic('spark') + '<span>Fragen kannst du immer über den Lerntrainer in der Mitte – er sieht, was auf deiner Seite steht.</span></p>' : '');
   return '<h1 class="h1" style="margin-top:8px">Lernen</h1>' + (wide() ? '<div style="max-width:900px">' + body + '</div>' : body);
 }
 
@@ -489,76 +492,80 @@ function rewards() {
   const ico = S.look === 'fussball' ? FILL.ball : FILL.star;
   return '<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>7 gesammelt</b><span class="muted small">2 diese Woche</span></div><div class="rew">' + Array.from({ length: 7 }, () => '<span class="stk got">' + ico + '</span>').join('') + '</div><p class="muted small" style="margin:8px 0 0">Für jede geschaffte ' + w('unit') + ' gibt es einen neuen.</p></div>';
 }
-/* What the chat window sees on each page (prototype data). Today the Lerntrainer only answers on Lernseiten,
-   in Übungen and in the homework help – everything here except 'chat' is NEW and needs the owner's approval. */
+/* The centre button (owner, 10 Dec): the Lerntrainer knows the page the child is on. Answers may carry buttons that only OPEN screens –
+   sending a wish, buying or changing anything stays with the child's own tap on that screen. NEW capability, see kontext-ki-vorschlag.md. */
+const ACT = { ueb: () => [w('unit') + ' 3 starten', 'data-go="uebung"'], ls: t => ['Lernseite „' + t + '“', 'data-toast="Öffnet die Lernseite „' + t + '“ (Lernbereich bleibt unverändert)."'],
+  ha: () => ['Hausaufgabe zeigen', 'data-go="material"'], wish: (z, l) => [l || 'Block wünschen', 'data-go="wunsch" data-pre="wz:' + (z || 'arbeit') + '"'], go: (l, scr, pre) => [l, 'data-go="' + scr + '"' + (pre ? ' data-pre="' + pre + '"' : '')] };
 const CTX = {
-  heute: () => ({ seite: 'Heute', sieht: w('unit') + ' 3 · Prozentsatz berechnen · Klassenarbeit Mathe am Mo, 14. Dez.',
-    hallo: 'Hallo Mia! Ich sehe deinen Plan für heute: ' + w('unit') + ' 3 – Prozentsatz berechnen. Die Mathe-Arbeit ist in 5 Tagen. Was möchtest du wissen?',
-    fragen: [['Was ist ein Prozentsatz?', 'Der Prozentsatz sagt, wie viel von 100 etwas ist. Bei „18 € von 60 €“ fragst du: Wie viel Prozent sind die 18 €? Dafür rechnest du <span class="math">Anteil ÷ Ganzes</span>. Was ist hier der Anteil – und was das Ganze?'],
-      ['Wie lerne ich bis zur Arbeit?', 'Du hast noch 5 Tage und 3 ' + (S.look === 'arcade' ? 'Missionen' : S.look === 'fussball' ? 'Spiele' : 'Übungen') + ': heute die 3, dann die 4 – die ist wie eine echte Arbeit – und die 5 als letzte Probe. Eine pro Tag reicht. Bei „Brüche addieren“ warst du noch unsicher (78 %) – schau dir dazu im Lernbereich die Lernseite an.'],
-      ['Was kommt in ' + w('unit') + ' 3 dran?', 'Du rechnest aus, wie viel Prozent ein Teil vom Ganzen ist – zum Beispiel bei Rabatten. Die Lösungen verrate ich dir nicht. Aber in der ' + w('unit') + ' kannst du mich bei jeder Aufgabe fragen – dann sehe ich genau die Aufgabe.']] }),
-  lernen: () => ({ seite: 'Lernen', sieht: 'deine Übungsblöcke und der Lernbereich Klasse 7',
-    hallo: 'Hier siehst du deine Übungsblöcke und alle Fächer für Klasse 7. Wobei kann ich dir helfen?',
-    fragen: [['Was soll ich heute üben?', 'Am wichtigsten ist Mathe: Die Arbeit ist am Montag und ' + w('unit') + ' 3 wartet auf dich. Danach kannst du im Lernbereich Prozentrechnung wiederholen. Dein Englisch-Block wird gerade vorbereitet.'],
-      ['Wo finde ich Prozentrechnung?', 'Im Lernbereich unter Mathe, Klasse 7. Dort gibt es Erklärungen, Beispiele und einen kleinen Test. Auf der Lernseite kannst du mich auch direkt fragen.'],
-      ['Was ist mit meinem Französisch-Wunsch?', 'Dein Wunsch wartet noch auf Papa. Wenn er zustimmt, bereitet der Lerntrainer 5 Übungen vor. Bis dahin kannst du Vokabeln im Lernbereich üben.']] }),
-  ziel: () => ({ seite: w('block'), sieht: 'Mathe · Brüche und Prozentrechnung · 2 von 5 geschafft',
-    hallo: 'Ich sehe deinen Block: 2 von 5 geschafft. Brüche kürzen sitzt schon gut (92 %), bei Brüche addieren hakt es noch (78 %).',
-    fragen: [['Warum war Brüche addieren schwerer?', 'In ' + w('unit') + ' 2 hast du ein paar Mal die Nenner einfach addiert. Brüche addierst du erst, wenn sie gleichnamig sind. Weißt du noch, wie du sie gleichnamig machst?'],
+  heute: () => { const sc = KS();
+    if (sc === 'keinblock' || sc === 'wartet') return { seite: 'Heute', sieht: sc === 'wartet' ? 'dein Wunsch Deutsch · Kommas wartet auf Papa · Lernbereich' : 'gerade kein Übungsblock · Lernbereich Mathe: Prozentrechnung',
+      hallo: sc === 'wartet' ? 'Dein Wunsch zu Kommas ist bei Papa. Bis dahin kannst du schon im Lernbereich üben. Soll ich dir zeigen, wo?' : 'Gerade hast du keinen Übungsblock. Du kannst im Lernbereich weitermachen – oder dir einen Block wünschen.',
+      fragen: [['Was kann ich jetzt üben?', sc === 'wartet' ? 'Im Lernbereich Deutsch Klasse 7 gibt es „das oder dass“ – genau dein Thema. Dort gibt es Erklärungen und einen kleinen Test.' : 'Du warst zuletzt bei Prozentrechnung, Lernseite 2. Mach dort weiter – danach kommt der kleine Test.', [ACT.ls(sc === 'wartet' ? 'das oder dass' : 'Prozentrechnung')]],
+        ['Wann kommen meine Übungen?', sc === 'wartet' ? 'Sobald Papa zustimmt, bereitet der Lerntrainer 5 Übungen vor – meist ein bis zwei Stunden. Du bekommst Bescheid.' : 'Wenn du dir einen Block wünschst und Papa zustimmt, sind deine Übungen meist in ein bis zwei Stunden da.', sc === 'wartet' ? [ACT.go('Wunsch ansehen', 'wunsch', 'wsent:true')] : [ACT.wish('arbeit', 'Block wünschen')]],
+        ['Ich habe eine Hausaufgabe', 'Mach ein Foto davon. Dann schauen wir sie zusammen an – ich erkläre, du löst.', [ACT.ha()]]] };
+    if (sc === 'fertig') return { seite: 'Heute', sieht: 'Block Mathe geschafft · Auswertung ist da · Klassenarbeit am Mo, 14. Dez.',
+      hallo: 'Stark, Mia – alle 5 geschafft! Deine Auswertung ist da. Soll ich sie dir erklären?',
+      fragen: [['Erklär mir meine Auswertung', 'Brüche kürzen klappt richtig gut. Beim Addieren machst du die Brüche noch nicht immer gleichnamig. Willst du das kurz üben?', [ACT.go('Auswertung ansehen', 'ziel')]],
+        ['Was soll ich bis Montag machen?', 'Wiederhole im Lernbereich „Brüche addieren“ und mach dort den Test. Wenn du magst, wünsch dir noch einen Block dazu.', [ACT.ls('Brüche addieren'), ACT.wish('mehr', 'Neuen Block dazu wünschen')]]] };
+    return { seite: 'Heute', sieht: w('unit') + ' 3 · Prozentsatz berechnen · Klassenarbeit Mathe am Mo, 14. Dez.',
+      hallo: 'Hallo Mia! Ich sehe deinen Plan für heute: ' + w('unit') + ' 3 – Prozentsatz berechnen. Die Mathe-Arbeit ist in 5 Tagen. Was möchtest du wissen?',
+      fragen: [['Wie lerne ich bis zur Arbeit?', 'Du hast noch 5 Tage und 3 ' + (S.look === 'arcade' ? 'Missionen' : S.look === 'fussball' ? 'Spiele' : 'Übungen') + ': heute die 3, dann die 4 – die ist wie eine echte Arbeit – und die 5 als letzte Probe. Eine pro Tag reicht. Bei „Brüche addieren“ warst du noch unsicher (78 %).', [ACT.ueb(), ACT.ls('Brüche addieren')]],
+        ['Was ist ein Prozentsatz?', 'Der Prozentsatz sagt, wie viel von 100 etwas ist. Bei „18 € von 60 €“ fragst du: Wie viel Prozent sind die 18 €? Dafür rechnest du <span class="math">Anteil ÷ Ganzes</span>. Was ist hier der Anteil – und was das Ganze?', [ACT.ls('Prozentrechnung')]],
+        ['Ich habe eine Hausaufgabe', 'Mach ein Foto davon. Dann schauen wir sie zusammen an – ich erkläre, du löst.', [ACT.ha()]]] };
+  },
+  lernen: () => ({ seite: 'Lernen', sieht: 'deine Übungsblöcke, die Fächer für Klasse 7 und die Hilfe-Auswahl',
+    hallo: 'Hier findest du deine Übungen, alle Fächer und die Hilfe. Wobei kann ich helfen?',
+    fragen: [['Was soll ich heute üben?', runs() ? 'Am wichtigsten ist Mathe: Die Arbeit ist am Montag und ' + w('unit') + ' 3 wartet auf dich. Danach kannst du im Lernbereich Prozentrechnung wiederholen.' : 'Mach im Lernbereich bei Prozentrechnung weiter – danach kommt der kleine Test.', runs() ? [ACT.ueb(), ACT.ls('Prozentrechnung')] : [ACT.ls('Prozentrechnung')]],
+      ['Bald schreibe ich eine Arbeit', 'Dann wünsch dir einen Block: 5 Übungen genau zu deinen Themen, mit einer Probearbeit. Schreib die Themen auf – oder mach ein Foto von der Themenliste.', [ACT.wish('arbeit', 'Block für die Arbeit wünschen')]],
+      ['Ich habe eine Hausaufgabe', 'Mach ein Foto davon. Dann schauen wir sie zusammen an – ich erkläre, du löst.', [ACT.ha()]]] }),
+  ziel: () => ({ seite: w('block'), sieht: 'Mathe · Brüche und Prozentrechnung · ' + (KS() === 'fertig' ? 'alle 5 geschafft' : '2 von 5 geschafft'),
+    hallo: 'Ich sehe deinen Block. Brüche kürzen klappt schon gut (92 %), bei Brüche addieren hakt es noch (78 %).',
+    fragen: [['Warum war Brüche addieren schwerer?', 'In ' + w('unit') + ' 2 hast du ein paar Mal die Nenner einfach addiert. Brüche addierst du erst, wenn sie gleichnamig sind. Weißt du noch, wie du sie gleichnamig machst?', [ACT.ls('Brüche addieren')]],
       ['Gib mir eine Übung dazu', 'Gern! Probier diese:' + '<span class="aufg"><b>Rechne: <span class="math">1/3 + 1/6</span></b><span class="aopts">' + ['2/9', '1/2', '2/6'].map(x => '<button class="fchip" data-toast="Wird im Chat geprüft – so wie heute bei „Frag den Lerntrainer“.">' + x + '</button>').join('') + '</span><small>Tipp: Mach die Brüche zuerst gleichnamig.</small></span>'],
-      ['Was kommt in ' + w('unit') + ' 4?', w('unit') + ' 4 ist eine Probearbeit: Aufgaben wie in der echten Klassenarbeit. So merkst du, was schon sitzt und was du noch üben solltest.']] }),
-  fortschritt: () => ({ seite: S.look === 'arcade' ? 'Deine Stats' : 'Dein Fortschritt', sieht: '7 geschafft · 76 % richtig · Auswertung Deutsch, Block 2',
-    hallo: 'Ich sehe deinen Fortschritt: 7 geschafft, 76 % richtig. Und deine Auswertung aus Deutsch.',
-    fragen: [['Erklär mir meine Auswertung', 'Kurz gesagt: Kommas bei Aufzählungen kannst du. Bei „das“ und „dass“ hilft dir die Ersatzprobe. Willst du sie an einem Satz ausprobieren?'],
+      ['Ich komme bei einer Aufgabe nicht weiter', 'Frag mich am besten direkt in der Übung – dort sehe ich genau die Aufgabe und kann dir einen Tipp geben, ohne die Lösung zu verraten.', [ACT.ueb()]]] }),
+  fortschritt: () => ({ seite: S.look === 'arcade' ? 'Deine Stats' : 'Dein Fortschritt', sieht: 'deine letzten 3 Übungen mit Ergebnissen und die Auswertung Deutsch, Block 2',
+    hallo: 'Ich sehe deine letzten Übungen und deine Auswertung aus Deutsch. Was möchtest du wissen?',
+    fragen: [['Erklär mir meine Auswertung', 'Kurz gesagt: Kommas bei Aufzählungen kannst du. Bei „das“ und „dass“ hilft dir die Ersatzprobe. Willst du sie an einem Satz ausprobieren?', [ACT.ls('das oder dass')]],
       ['Wie geht die Ersatzprobe?', 'Setz für „das“ einmal „dieses“ oder „welches“ ein. Passt es, schreibst du „das“. Passt es nicht, ist es meist „dass“. Probier: „Ich glaube, da_ es heute regnet.“ Was passt?'],
-      ['Woran soll ich arbeiten?', 'Am meisten bringt dir gerade Mathe: Brüche addieren (78 %). In Deutsch übst du ab und zu „das“ und „dass“.']] }),
+      ['Woran soll ich arbeiten?', 'In deiner letzten Mathe-Übung waren 18 von 23 Antworten richtig – beim Addieren von Brüchen. Das lohnt sich gerade am meisten.', runs() ? [ACT.ueb(), ACT.ls('Brüche addieren')] : [ACT.ls('Brüche addieren')]]] }),
   profil: () => ({ seite: 'Profil', sieht: 'Aussehen, Mein Design und Benachrichtigungen',
     hallo: 'Hier stellst du deine App ein. Frag mich, wenn du etwas nicht findest.',
     fragen: [['Wie ändere ich das Aussehen?', 'Tipp oben unter „Aussehen“ auf Heft, Arcade oder dein Design. Das ändert nur, wie die App aussieht – deine Punkte bleiben.'],
       ['Was passiert mit meinen Daten?', 'Dein Vorname geht nie an die KI, und Fotos werden vorher geschwärzt. Mehr steht unter „Was passiert mit meinen Daten?“.']] }),
   design: () => ({ seite: 'Mein Design', sieht: 'deine vier Skizzen',
     hallo: 'Du kannst jede Skizze in der ganzen App ausprobieren, bevor du eine nimmst.',
-    fragen: [['Was passiert, wenn ich eine nehme?', 'Dann malt der Lerntrainer sie groß und mit allen Details fertig – meist 10 bis 20 Minuten. Farben, Spiel und Wörter bleiben so. Aussuchen geht nur einmal.']] })
+    fragen: [['Was passiert, wenn ich eine nehme?', 'Dann malt der Lerntrainer sie groß und mit allen Details fertig – meist 10 bis 20 Minuten. Farben, Spiel und Wörter bleiben so. Aussuchen geht nur einmal.']] }),
+  wunsch: () => ({ seite: 'Block wünschen', sieht: 'dein Wunsch-Formular',
+    hallo: 'Ich helfe dir beim Wünschen. Schreib einfach auf, was in der Arbeit drankommt – Stichworte reichen.',
+    fragen: [['Was soll ich hinschreiben?', 'Schreib die Themen auf, zum Beispiel „Kommas bei Aufzählungen, wörtliche Rede“, und was dir schwerfällt. Ein Foto der Themenliste hilft noch mehr. Abschicken musst du selbst.']] })
 };
-/* the centre button: existing help only (UX redesign). The page-aware chat is a separate proposal behind the demo switch. */
 function aiPanel() {
   const pg = S.scr.kid, ha = pg === 'chat';
   const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const head = (t, s) => '<div class="aih">' + kiav() + '<div style="flex:1;min-width:0"><b>' + t + '</b><div class="muted small">' + s + '</div></div><button class="icbtn" data-ai="close" aria-label="Chat schließen">' + X + '</button></div>';
   if (ha) return '<section class="aip" role="dialog" aria-label="Lerntrainer KI – Hausaufgabe">' + head('Lerntrainer KI', 'zu deiner Hausaufgabe · Mathe') + '<div class="aib"><p class="ctx">' + ic('doc') + '<span>Ich sehe: <b>Arbeitsblatt S. 42</b> – 3 Aufgaben, Name geschwärzt</span></p>' + chatMsgs() + '<div style="text-align:center;margin-top:10px"><button class="btn plain" data-sub="sheet:chatende">Hilfe beenden</button></div></div></section>';
-  if (S.kiv) return aiKontext(head);
-  const o = (attr, icon, cls, t, s, badge) => '<button class="opt" ' + attr + '><span class="ic ' + cls + '">' + ic(icon) + '</span><span class="tx"><b>' + t + '</b><small>' + s + '</small>' + badge + '</span>' + CHEV + '</button>';
-  const now = '<span class="badge-now go">sofort</span>', wait = '<span class="badge-now wait">Papa gibt frei · kommt später</span>';
-  const here = pg === 'ziel' ? '<button class="card ready" data-go="uebung" style="width:100%;text-align:left;color:inherit;margin-bottom:12px"><span class="ic">' + ic('spark') + '</span><span class="tx"><span class="t">In ' + w('unit') + ' 3 fragen</span><span class="s">In der Übung sieht der Lerntrainer die Aufgabe</span></span>' + CHEV + '</button>' : '';
-  return '<section class="aip" role="dialog" aria-label="Lerntrainer fragen">' + head('Lerntrainer KI', 'erklärt und fragt nach – lösen musst du selbst') + '<div class="aib">' +
-    (S.sub.haChat ? '<button class="card ready" data-go="chat" style="width:100%;text-align:left;color:inherit;margin-bottom:12px"><span class="ic">' + ic('chat') + '</span><span class="tx"><span class="t">Deine Hausaufgabe läuft</span><span class="s">Mathe · Arbeitsblatt S. 42 – weiter fragen</span></span>' + CHEV + '</button>' : '') + here +
-    '<h3 style="font:700 21px/1.2 var(--f-head);margin:2px 2px 12px">Wobei brauchst du Hilfe?</h3>' +
-    o('data-go="material"', 'camera', 'amber', 'Hausaufgaben verstehen', 'Zeig deine Aufgabe mit einem Foto.', now) +
-    o('data-tab="lernen" data-scroll="lernbereich"', 'learn', '', 'Ein Thema besser verstehen', 'Lernseiten mit „Frag den Lerntrainer“.', now) +
-    o('data-go="wunsch" data-pre="wz:arbeit"', 'cal', '', 'Für eine Klassenarbeit lernen', 'Wünsch dir 5 Übungen zu deinen Themen.', wait) +
-    o('data-go="wunsch" data-pre="wz:fehler"', 'fix', 'green', 'Aus Fehlern lernen', 'Übe genau das, was schiefging.', wait) +
-    '<p class="info">' + ic('spark') + '<span>Auf Lernseiten und in Übungen fragst du direkt dort – dann sieht der Lerntrainer die Aufgabe.</span></p>' +
-    '<p class="info">' + ic('lock') + '<span>Fotos gehen ohne deinen Namen an die KI und werden nicht gespeichert.</span></p></div></section>';
+  return aiKontext(head);
 }
 
-/* PROPOSAL ONLY (demo switch „KI zur Seite: Vorschlag zeigen“): the page-aware chat from round 3 – a new capability, separate proposal */
+/* the centre button's chat: knows the page (new capability – see kontext-ki-vorschlag.md) */
 function aiKontext(head) {
   const pg = S.scr.kid, C = (CTX[pg] || (() => ({ seite: TITLES.kid[pg] || 'diese Seite', sieht: TITLES.kid[pg] || 'diese Seite', hallo: 'Frag mich zu dem, was du gerade siehst.', fragen: [] })))();
   const bub = (who, h) => who === 'me' ? '<div class="msg me">' + h + '</div>' : '<div class="kirow">' + kiav() + '<div class="msg ki">' + h + '</div></div>';
+  const acts = a => a && a.length ? '<div class="kiacts">' + a.map(([l, at]) => '<button class="btn tinted sm" ' + at + '>' + l + '</button>').join('') + '</div>' : '';
   const asked = ((S.sub.conv || {})[pg] || []);
-  const conv = asked.map(q => typeof q === 'number' ? bub('me', C.fragen[q][0]) + bub('ki', C.fragen[q][1])
+  const conv = asked.map(q => typeof q === 'number' ? bub('me', C.fragen[q][0]) + bub('ki', C.fragen[q][1]) + acts(C.fragen[q][2])
     : bub('me', esc(q)) + '<div class="kirow">' + kiav() + '<div class="msg ki sim">Im Prototyp gibt es hier keine echte Antwort. Der Lerntrainer würde sich auf „' + C.seite + '“ beziehen, erklären und nachfragen – aber keine Aufgabe für dich lösen.</div></div>').join('');
   const left = C.fragen.map((f, i) => asked.includes(i) ? '' : '<button class="fchip" data-ai="q:' + i + '">' + f[0] + '</button>').join('');
-  return '<section class="aip prop" role="dialog" aria-label="Vorschlag: Lerntrainer KI zu dieser Seite">' + head('Lerntrainer KI', 'zur Seite „' + C.seite + '“') + '<div class="aib">' +
-    '<p class="pnote" style="margin:0 0 12px"><b>Vorschlag · nicht Teil des Redesigns</b>Fragen zur Seite gibt es heute nicht – nur auf Lernseiten, in Übungen und bei der Hausaufgaben-Hilfe. Eigener Vorschlag, braucht deine Freigabe.</p>' +
+  return '<section class="aip" role="dialog" aria-label="Lerntrainer KI – zu dieser Seite">' + head('Lerntrainer KI <span class="tag neu">neu</span>', 'weiß, was auf deiner Seite steht') + '<div class="aib">' +
     (S.sub.haChat ? '<button class="card ready" data-go="chat" style="width:100%;text-align:left;color:inherit;margin-bottom:12px"><span class="ic">' + ic('chat') + '</span><span class="tx"><span class="t">Deine Hausaufgabe läuft</span><span class="s">Mathe · Arbeitsblatt S. 42 – weiter fragen</span></span>' + CHEV + '</button>' : '') +
     '<p class="ctx">' + ic('today') + '<span>Ich sehe: <b>' + C.seite + '</b> – ' + C.sieht + '</span></p>' +
     '<div class="chat">' + bub('ki', C.hallo) + conv + '</div>' +
     (left ? '<div class="chips" style="margin-top:14px">' + left + '</div>' : '') +
     '<div class="compose"><button class="sendb" style="background:var(--fill);color:var(--ink)" aria-label="Hausaufgabe mit Foto zeigen" data-go="material">' + ic('camera') + '</button><textarea class="inp" rows="1" maxlength="400" placeholder="Frag etwas …" aria-label="Deine Frage"></textarea><button class="sendb" aria-label="Senden" data-ai="send">' + ic('send') + '</button></div>' +
-    '<p class="ephem">Der Lerntrainer erklärt und fragt nach – lösen musst du selbst. Er kann sich irren. Nichts davon wird gespeichert.</p></div></section>';
+    '<p class="ephem">Der Lerntrainer erklärt und fragt nach – lösen musst du selbst. Er kann sich irren. Nichts davon wird gespeichert.</p>' +
+    '<p class="pnote"><b>Prototyp · neue Funktion</b>Antworten sind Beispiele. Fragen zur Seite gibt es heute noch nicht – nur auf Lernseiten, in Übungen und bei der Hausaufgaben-Hilfe. Plan: kontext-ki-vorschlag.md.</p></div></section>';
 }
-/* Klasse 1–2: the existing world (Piraten-Insel with Pico), big targets, read-aloud; no AI and no blocks (from class 3) */
+
 const ORTE_P = [['Zahlen-Bucht', 'Mathe', '#2f80ed', 'Station 3 von 6'], ['Buchstaben-Höhle', 'Deutsch', '#c8372d', 'Station 5 von 8'], ['Entdecker-Dschungel', 'Sachunterricht', '#3d8b37', 'Station 1 von 5'], ['Lieder-Leuchtturm', 'Musik', '#be185d', 'Station 2 von 4'], ['Farben-Strand', 'Kunst', '#9333ea', 'Station 1 von 4']];
 const sayB = t => '<button class="say" data-toast="Liest vor: „' + t + '“ – mit Aufnahme, sonst mit der Stimme des Geräts." aria-label="Vorlesen">' + ic('speaker') + '</button>';
 function kKleinHeute() {

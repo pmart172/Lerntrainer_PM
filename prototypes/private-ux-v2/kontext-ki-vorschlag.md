@@ -1,7 +1,7 @@
 # Proposal: page-aware Lerntrainer chat ("KI zur Seite")
 
-**Status:** proposal only, not approved, not part of the UX V2 redesign (review instruction 2, 9 Dec 2026).
-**Prototype:** child role, demo switch **KI zur Seite → Vorschlag zeigen**. The panel is striped and labelled "Vorschlag · nicht Teil des Redesigns". With the switch off, the centre button opens only the help that exists today.
+**Status:** chosen by the owner as the design of the centre button (10 Dec 2026). It is a new capability and not built yet; production work needs the decisions in section 12.
+**Prototype:** child role, centre button. The panel says "Prototyp · neue Funktion", and its answers are examples. Some answers carry buttons that only open screens, such as "Übung 3 starten", "Lernseite …" or "Hausaufgabe zeigen". Anything that sends or changes something, such as a wish, still needs the child's own tap on that screen.
 
 ## 1. What it is
 
@@ -117,6 +117,7 @@ How these figures are worked out:
 
 - **Phone:** the window sits above the tab bar. **Tablet:** a 380 px overlay. **Desktop:** docked at 420 px. On desktop the window stays open and follows the page; on phone and tablet, changing pages closes it.
 - At the top, "Ich sehe: <Seite> – …" shows the child what the AI receives.
+- Answers can offer buttons that open screens: an exercise, a Lernseite, the homework help, the wish form or the evaluation. They never send, buy or change anything themselves. On phone and tablet, opening a screen closes the window.
 - There are three suggested questions per page as chips, a text field (Enter sends) and the camera button, which starts the homework help.
 - Accessibility: `role=dialog`, closes with Escape, answers stream into an `aria-live` region, touch targets are ≥ 44 px.
 - The window was checked at 320 and 390 px in the prototype.
@@ -133,7 +134,7 @@ How these figures are worked out:
 
 ## 12. Decisions for the owner
 
-1. Build it at all, after the UX redesign?
+1. ~~Build it at all?~~ Yes, as the centre button (owner, 10 Dec). Still open: when, relative to the UX redesign.
 2. Which pages for a pilot? Recommendation: **Dein Block** and **Fortschritt** first. They have the highest value and the context is clear.
 3. Should it share the 300-question cap with the other AI uses, or have its own?
 4. The rule for typed homework (section 3).

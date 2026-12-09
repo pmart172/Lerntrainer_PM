@@ -108,3 +108,14 @@ Still open:
 - real task tests with parents and children;
 - dark mode for Heft;
 - the class-2 Einhorn world (only the Piraten-Insel is drawn).
+
+## Round 5 (owner, 10 Dec)
+
+- The help menu that was in the centre panel ("Wobei brauchst du Hilfe?") now sits in **Lernen**, right after "Weiterlernen". It is four compact tiles: one row of four on tablet and desktop, two by two on phone. Heute's second entry "Hilfe beim Lernen" jumps there.
+- The **centre button** opens the context-aware Lerntrainer:
+  - It shows "Ich sehe: <Seite>".
+  - Its suggested questions follow the page and the Zustand, for example no block, wish waiting, or block done.
+  - Answers can carry buttons that open screens (exercise, Lernseite, homework help, wish form, evaluation). They never send or buy anything.
+  - The demo switch "KI zur Seite" is gone; this is now the design.
+  - It is still a new capability, so it is marked "Prototyp · neue Funktion"; plan in `../kontext-ki-vorschlag.md`.
+- `tools/flows.cjs` has a new journey for the centre button and the help menu; all journeys pass. No overflow at 320 px, phone, tablet or desktop.

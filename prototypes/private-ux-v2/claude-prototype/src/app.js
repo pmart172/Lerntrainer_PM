@@ -227,7 +227,7 @@ function kHeute() {
     '<p style="margin:10px 0 0;text-align:center"><button class="btn plain" style="min-height:36px;font-size:15px" data-go="ziel">' + w('block') + ' ansehen</button></p></section>' : lernNext();
   const entries = '<div class="grid2" style="margin-top:14px">' +
     '<button class="entry" data-tab="lernen"><span class="ic">' + ic('learn') + '</span><b>Lernbereich</b><span>Erklärungen und Tests für Klasse 7</span></button>' +
-    (aiOK() ? '<button class="entry" data-ai="open"><span class="ic amber">' + ic('spark') + '</span><b>Lerntrainer fragen</b><span>Hausaufgabe, Klassenarbeit, Fehler</span></button>'
+    (aiOK() ? '<button class="entry" data-tab="lernen" data-scroll="hilfe"><span class="ic amber">' + ic('spark') + '</span><b>Hilfe beim Lernen</b><span>Hausaufgabe, Klassenarbeit, Fehler</span></button>'
       : '<button class="entry" data-go="wunsch"><span class="ic amber">' + ic('wish') + '</span><b>Block wünschen</b><span>Bald eine Arbeit? Wünsch dir Übungen</span></button>') + '</div>';
   const week = '<div class="card" style="margin-top:14px"><div style="display:flex;justify-content:space-between;align-items:baseline"><b>' + w('week') + '</b><span class="muted small">an 2 von 7 Tagen</span></div>' +
     '<div class="week">' + DAYS.map((d, i) => '<span>' + d + '<i class="' + (K.week[i] ? 'y' : i === 2 ? 't' : '') + '">' + (K.week[i] ? ic('check') : '') + '</i></span>').join('') + '</div></div>';
@@ -312,7 +312,6 @@ function syncDemo() {
   document.querySelectorAll('[data-set]').forEach(b => { const [k, v] = b.dataset.set.split(':');
     b.setAttribute('aria-pressed', String(k === 'dev' ? (v === 'narrow' ? S.dev === 'phone' && S.narrow : v === 'tabletq' ? S.dev === 'tablet' && S.land : S.dev === v && !(v === 'phone' && S.narrow) && !(v === 'tablet' && S.land)) : k === 'kiv' ? String(S.kiv) === v : String(S[k]) === v)); });
   document.getElementById('navgrp').hidden = S.role === 'parent' || KS() === 'klein';
-  document.getElementById('kivgrp').hidden = S.role === 'parent' || !aiOK();
   document.getElementById('lookgrp').hidden = S.role !== 'kid' || KS() === 'klein'; document.getElementById('schemegrp').hidden = S.role !== 'parent';
   const sc = document.getElementById('scen'); sc.innerHTML = (S.role === 'parent' ? P_SC : K_SC).map(([k, t]) => '<option value="' + k + '"' + (S.sc[S.role] === k ? ' selected' : '') + '>' + t + '</option>').join('');
   const sel = document.getElementById('jump'); sel.innerHTML = SCR_LIST().map(([k, t]) => '<option value="' + k + '"' + (S.scr[S.role] === k ? ' selected' : '') + '>' + t + '</option>').join('');
@@ -388,7 +387,7 @@ document.getElementById('screen').addEventListener('click', e => {
     S.keepScroll = true; render(); return;
   }
   const to = t.dataset.tab || t.dataset.go;
-  if (to === 'uebung') return flash('Öffnet die bestehende Übung (Lern-Engine bleibt unverändert).');
+  if (to === 'uebung') { S.sub.ai = false; return flash('Öffnet die bestehende Übung (Lern-Engine bleibt unverändert).'); }
   if (S.role === 'kid' && to === 'chat') { S.sub.haChat = true; S.sub.ai = true; S.scr.kid = 'chat'; S.hist.kid = []; render(); return; }
   /* the chat window follows the page on desktop; on phone and tablet a new page closes it so the page is visible */
   if (S.role === 'kid' && (!t.dataset.tab || S.dev !== 'desktop')) S.sub.ai = false;
