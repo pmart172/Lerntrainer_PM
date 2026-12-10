@@ -1,0 +1,20 @@
+# UX V2 – Umsetzung in der App (Branch `ux-v2` in pmart172/learntrainer)
+
+Pablo, 09.12.2026: „just go ahead and implement everything“ – nach dem Review Runde 4 (9,3 / 9,1 / 9,2).
+Ein Commit je Schritt. **Nichts geht live, bis Pablo „merge“ sagt** – nur `main` wird ausgeliefert.
+
+| Schritt | Inhalt | Commit | Stand |
+|---|---|---|---|
+| I1 | Navigation: Eltern-Tabs + Seitenleiste ab 1100 px, Seiten Übungsblöcke / Fortschritt / Konto; Schüler-App-Leiste mit „Fragen“ in der Mitte, Seiten Lernen / Fortschritt / Profil | c83cd90 | fertig |
+| I2 | Eltern-Heute: Entscheidungen → Kinder-Karten → Als Nächstes → Woche → Abo | – | in Arbeit |
+| I3 | Lernen und Hilfe in der Mitte nachschärfen | – | offen |
+| I4–I6 | Hausaufgaben-Einstieg, Wunsch-Formular, Eltern-Formular (Zustand, „Anderes Fach“) | – | offen |
+| I7 | Fortschritt ohne „sicher“-Sprache | – | offen |
+| I8 | Looks, eigenes Design und Welten in der neuen Leiste | – | offen |
+| I9 | Konto, leere Zustände, Einstieg | – | offen |
+| I10 | Ganzer Regressionslauf | – | offen |
+| I11 | Lerntrainer mit Seitenkontext (eigener Commit, braucht neue Einwilligungsfassung vor dem Livegang) | – | offen |
+
+Vorher-Bilder: `baseline/shots` (I0). Nachher-Bilder: `node baseline/capture-v2.cjs <app> <ordner>`.
+Blätter: `python3 ux-v2/sheet.py <vorher> <nachher> <ausgabe.jpg> <titel> <ids…>`.
+Bei Ganzseiten-Bildern steht die feste Leiste unten mitten im Bild – das ist die Bildschirmkante beim Aufnehmen, nicht ein Fehler.
