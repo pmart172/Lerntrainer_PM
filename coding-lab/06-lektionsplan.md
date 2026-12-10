@@ -50,6 +50,8 @@ Ein Spiel mit fallenden Blöcken, ganz in JavaScript, das das Kind Stück für S
 - **Lerntrainer-Funktionen darf eine spätere Lektion ersetzen** (`ersetzt: ['bewege', …]`). Ersetzt wird die ganze Funktion an ihrer alten Stelle, aber nur, wenn alle ihre Zeilen noch „vom Lerntrainer“ sind. Hat das Kind sie geändert, bleibt seine Fassung als Kommentar stehen („Deine Fassung aus Lektion …“), die neue kommt darunter, und die Lektion zeigt einen Hinweis. Nichts geht verloren.
 - Erklärungen zu neuen Lerntrainer-Funktionen stehen als Kommentar **in** der Funktion, damit sie beim Ersetzen mitwandern.
 - ✎-Zonen: Eine Kommentarzeile mit ✎ bis zur nächsten Leerzeile ist gelb („hier bist du dran“). In leeren Funktionen steht `// dein Code`, damit die Zone bis zur schließenden Klammer reicht.
+- **Kein Begriff und kein Code-Konzept erscheint, bevor es erklärt wurde** (Pablo 10.12.2026). Gilt für Schritte, Kriterien, Rückmeldungen, Fehlermeldungen (fehler.js je Lektion), Hilfe-Texte, Spur und Startcode-Kommentare. Liste mit Lektion je Begriff: `src/coding/kurse/block-challenge/begriffe.js`, Tabelle in `docs/coding-lab.md`, geprüft von `test/coding-lektionen.test.mjs`. Früher darf ein Begriff nur stehen, wenn das Kind ihn selbst in seinen Code geschrieben hat.
+- „Code geändert“ (Schritt 5) zählt erst, wenn sich in einer ✎-Zone **dieser** Lektion etwas ändert; Kommentare zählen nicht (10.12.2026).
 
 ### Vom Ändern zum Selberschreiben
 | Lektion | Was das Kind tut |
@@ -85,6 +87,8 @@ Gelesen wird nur über die Namen, nie über den Code-Text. Jeder Wert geht durch
 - Bis Lektion 2 zeichnet der Lerntrainer zur Deko ein paar liegende Blöcke. Ab Lektion 3 ist das Feld leer bis auf den Stein, ab Lektion 6 zeigt es `spielfeld`.
 - Achsen mit Koordinaten gibt es in Lektion 2–6.
 - Das Spiel läuft bei jedem Lauf neu. Es pausiert, wenn die Spiel-Ansicht verdeckt ist (Handy, Tablet hochkant) oder die Seite im Hintergrund liegt.
+- **Touch-Knöpfe als Steuerkreuz** (Pablo 10.12.2026, Testbetrieb): oben ↻ `neustart` (abgesetzt), Mitte ◀ `links` · ⟳ `drehen` · ▶ `rechts`, unten ▼ `runter` und daneben ⤓ `ganzrunter`. Feste Plätze – ein Knopf, den der Code noch nicht hat, lässt seinen Platz frei. Mind. 56 px. Das Feld ist so hoch, dass Feld und Kreuz ohne Scrollen passen; auf dem Tablet quer steht das Kreuz neben dem Feld. Gleich im Einstieg und in den Lektionen.
+- Jedes Bild trägt einen **Anlass** für die Kette unter dem Spiel: `takt` (mit `ms` = echte Pause des Zeitgebers und `anzahl` = Takte seit dem letzten Bild), `taste` / `knopf` (mit `funktionen` = Namen der aufgerufenen Listener, z. B. `nachRechts`), `rufe`, `weiter`. Ein Takt verdrängt im selben Bild keinen Tastendruck.
 
 ### Prüfungen (Spec 10)
 - Geprüft wird **nur am Verhalten**. Dafür startet ein eigener Lauf im Prüfmodus der Sandbox.
@@ -95,12 +99,11 @@ Gelesen wird nur über die Namen, nie über den Code-Text. Jeder Wert geht durch
 - Rückmeldung in vier Fragen wie in Lektion 1–2. Laufzeitfehler in einer geprüften Funktion zeigen die Code-Zeile.
 - Jede Herausforderung hat **Pflicht-Kriterien** und höchstens einen **Profi-Bonus** (freiwillig).
 
-### Belohnung (Spec 11, ohne eigene Währung)
-Es gibt dieselben Belohnungen wie in der Schüler-App, nur auf dem Gerät (`src/look.js`). Am Server, bei Credits und in der Auswertung ändert sich nichts.
-- **Heft** (und „Mein Design“): je geschaffter Lektion ein Sticker (fest an der Lektion) und Punkte.
-- **Arcade:** XP mit Level-Leiste (300 XP je Level).
-- **Punkte:** 20 je geschaffter Lektion (wie eine Übung), 10 je Pflicht-Kriterium und 10 für den Profi-Bonus. Jedes zählt einmal.
-- Wo: Meilenstein-Karte am Ende der Lektion und im Kursweg.
+### Look und Belohnung (Spec 11, ohne eigene Währung)
+Das Coding Lab ist **immer im Arcade-Look** der Schüler-App (Pablo 10.12.2026: „It should always use arcade mode“), egal welchen Look das Kind sonst hat. Der Look des Geräts (`lt-look`) bleibt unverändert. Belohnung nur auf dem Gerät (`src/look-punkte.js`); am Server, bei Credits und in der Auswertung ändert sich nichts.
+- **XP mit Level-Leiste** (300 XP je Level), jede geschaffte Lektion ist eine geschaffte **Mission**. Keine Sticker.
+- **XP:** 20 je geschaffter Lektion (wie eine Übung), 10 je Pflicht-Kriterium und 10 für den Profi-Bonus. Jedes zählt einmal.
+- Wo: Missions-Karte am Ende der Lektion („Mission geschafft“) und im Kursweg.
 
 ### Einstieg „Das baust du“
 - Beim ersten Öffnen und jederzeit aus dem Kursweg läuft die Musterlösung als spielbares Spiel. Sie läuft in derselben Sandbox wie der Code des Kindes und hat Tasten und Touch-Knöpfe.
@@ -141,8 +144,8 @@ Je Lektion: Konzept · Kind schreibt · Lerntrainer liefert · Herausforderung m
 - **Lerntrainer liefert (`neu`):**
 ```js
 // Lektion 3 – Bring deinen Spielstein in Bewegung
-// Der Stein startet oben in der Mitte. 9 / 2 ergibt 4.5 (Kommazahlen schreibt
-// JavaScript mit Punkt) – Math.floor rundet ab, auf 4.
+// Der Stein startet oben in der Mitte: spalten / 2. Bei 9 Spalten ergibt das
+// 4.5 (Kommazahlen schreibt JavaScript mit Punkt) – Math.floor rundet ab, auf 4.
 stein.x = Math.floor(spalten / 2);
 stein.y = 0;
 
@@ -175,6 +178,7 @@ function nachLinks() {
 
 ### Lektion 4 – Übernimm die Steuerung
 - **Neu:** Ereignisse, Tastatur, Event-Handler. Dazu kurz `if (… === …)` als „wenn diese Taste, dann …“; ganz erklärt in Lektion 6.
+  `||` und eine Bedingung, die immer wahr ist, nennen die Meldungen nur, wenn `||` im Code des Kindes steht (Begriffe erst in Lektion 6).
 - **Lerntrainer liefert (`neu`):**
 ```js
 // Lektion 4 – Übernimm die Steuerung
@@ -192,7 +196,7 @@ document.addEventListener("keydown", function (ereignis) {
 // Knöpfe unter dem Spielfeld – zum Tippen auf Handy und Tablet.
 // Antippen meldet das Ereignis "click".
 document.getElementById("rechts").addEventListener("click", nachRechts);
-// ✎ Der Knopf "links" soll nachLinks() aufrufen.
+// ✎ Der Knopf "links" soll nachLinks aufrufen – wie bei rechts: ohne ().
 ```
 - **Kind schreibt:** im Tasten-Code `if (ereignis.key === "ArrowLeft") { nachLinks(); }` und eine selbst gewählte Taste; außerdem `document.getElementById("links").addEventListener("click", nachLinks);`.
 - **Herausforderung:** „Steuere deinen Stein mit Tasten und Knöpfen.“
@@ -215,7 +219,7 @@ let tempo = 800;
 // Ein Schritt nach unten.
 function fallen() {
   // Fällt der Stein unten heraus, beginnt er wieder oben.
-  // (In Lektion 6 bringst du ihm bei, liegen zu bleiben.)
+  // >= heißt: größer oder gleich. (In Lektion 6 bringst du ihm bei, liegen zu bleiben.)
   bewege(0, 1);
   if (stein.y >= zeilen) {
     stein.y = 0;
@@ -223,7 +227,7 @@ function fallen() {
 }
 
 // Die Spielschleife: setInterval ruft fallen() immer wieder auf,
-// alle tempo Millisekunden. In uhr steht die Nummer dieser Schleife.
+// alle tempo Millisekunden. In uhr steht die Nummer dieser Spielschleife.
 let uhr = setInterval(fallen, tempo);
 
 // Knopf "runter": ein Schritt schneller.
@@ -235,7 +239,7 @@ document.getElementById("runter").addEventListener("click", fallen);
 - **Herausforderung:** „Mach dein Spiel doppelt so schnell – und erklär, warum.“
   - Pflicht `doppelt`: Mit virtueller Uhr fällt der Stein in 4 000 ms 10 Felder (mit 800 ms wären es 5). Gezählt werden die Schritte, nicht der Wert von `tempo`; auch `800 / 2` zählt.
   - Pflicht `runter`: Taste ArrowDown → y + 1 sofort, ohne dass Zeit vergeht.
-  - Pflicht `erklaeren`: Auswahlfrage in der Herausforderung: „Warum fällt der Stein mit 400 schneller als mit 800?“ Richtig ist: „400 ms ist eine kürzere Pause – fallen() kommt öfter dran.“
+  - Pflicht `erklaeren`: Auswahlfrage in der Herausforderung: „Warum fällt der Stein mit einer kleineren Zahl für tempo schneller?“ (Entscheidung 10.12.2026: die Frage nennt die Lösungszahl nicht). Richtig ist sinngemäß: „Eine kleinere Zahl ist eine kürzere Pause – fallen() kommt öfter dran.“ Die Takt-Demo startet mit 1000 ms, die Vorhersage fragt nach 1600 ms (→ 2 Takte in 4 s).
   - Profi `grenze`: Die Sandbox lässt Zeitgeber nicht schneller als alle 16 ms laufen. Frage: „Was passiert bei tempo = 5?“
 - **Visualisierung:** Takt-Uhr. Zwei Zeitleisten nebeneinander (800 ms und das Tempo des Kindes), jeder Takt ein Punkt und darunter der Stein, der fällt. Im Spiel zählt ein Takt-Zähler `fallen() #12` mit. Regler 100–1500 ms in der Mini-Demo.
 - **Meilenstein:** Meine erste Spielregel.
