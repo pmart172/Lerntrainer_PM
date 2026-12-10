@@ -7,6 +7,25 @@
 - Das Coding Lab **ersetzt ab dem Launch den 10-€-Amazon-Gutschein** als Angebot für neue Familien. Bestehende Plätze werden weiter bedient. Bis zum Launch bleibt alles, wie es ist.
 - Erst Inkrement 0 + 1 mit **zwei Lektionen**, dann prüft Pablo.
 
+## Entschieden (Pablo, 10.12.2026, 17:14: „Go ahead with coding lab as priority“)
+Pablo hat die offenen Fragen nicht einzeln beantwortet, sondern freigegeben. Damit gelten die Empfehlungen aus der Tabelle unten. Jede davon lässt sich später ändern.
+- **E1:** Lektion 1–2 laufen auch ohne Konto (Fortschritt nur auf dem Gerät, KI 10 Fragen am Tag mit Schlüssel FREI). Abschaltbar über `BESUCHER`.
+- **E2:** Der Name bleibt. Vor dem Launch wird die Marke geprüft.
+- **E3:** Die Karte steht unter „Lernen“. Zum Launch kommt ein einmaliger Hinweis auf „Heute“.
+- **E4:** Zum Ferienbeginn starten Lektion 1–5 mit KI und Landingpage. Lektion 6–10 und der Export folgen in den Ferien.
+- **E5:** Der Fortschritt bleibt zunächst nur auf dem Gerät.
+- **E6:** KI-Grenzen: 40 Fragen am Tag je Kind, 3 000 am Tag gesamt, 150 je Kind und Kurs.
+- **E10, E11:** Hinweis im Editor und Bereinigung auf dem Server; der Server prüft die Klasse.
+- **Offen bleiben:**
+  - **E7 Domain:** Pablo kauft sie. Sie ist Launch-Bedingung.
+  - **E8 Rechtliches:** kommt in Inkrement 7.
+  - **E9 Kindertest:** findet vor dem Launch statt.
+- **Plan:**
+  - **Parallel:** Inkrement 2+3 (Spiel und Sandbox) und Inkrement 5 (KI).
+  - **Danach:** Lektion 3–5 und die Landingpage (7).
+  - **Zum Schluss:** Qualitätssicherung (8).
+  - **Freigabe:** Pablo prüft vor dem Launch.
+
 ## Offen – braucht Pablo
 | # | Frage | Optionen | Empfehlung |
 |---|---|---|---|
