@@ -1,21 +1,21 @@
 # Coding Lab – Roadmap, Aufwand und KI-Kosten
 
-Stand 10.12.2026. Die Schätzungen beruhen auf dem echten Repo und dem Prototyp. Inkrement 0 + 1 hat **eine Agenten-Sitzung** gedauert (etwa 4–5 Stunden, einschließlich Tests und Fotos). Eine „Sitzung“ unten meint ebenso viel Arbeit. Prüfzeit von Pablo ist nicht eingerechnet.
+Stand 10.12.2026. Die Schätzungen beruhen auf dem echten Repo und dem Prototyp. Inkrement 0 + 1 hat **eine Agenten-Sitzung** gedauert (etwa 4–5 Stunden mit Tests und Fotos). Dazu kam etwa eine halbe Sitzung für zwei Gutachten und die Korrekturen. Eine „Sitzung“ unten meint 4–5 Stunden Arbeit. Prüfzeit von Pablo ist nicht eingerechnet.
 
 ## Inkremente (Spec 19)
 | Inkrement | Inhalt | Status | Aufwand |
 |---|---|---|---|
 | **0 Machbarkeit und Architektur** | Repo geprüft, Editor gewählt, Sandbox entschieden und gemessen, Plan für KI, Fortschritt, Kosten und Risiken | **erledigt** | – |
-| **1 Interaktiver Prototyp** | `/coding/` mit Lektion 1 + 2, Editor, Ausführen, Live-Spiel, Fehler in drei Arten, Handy/Tablet/Desktop, KI simuliert, Karte in der Schüler-App, Grund-Sicherheitstests | **erledigt – wartet auf Pablos Prüfung** | – |
-| 2 Fertiges Referenzspiel | Das ganze Spiel als „Musterlösung“ in Kinder-Schreibweise: Spielschleife, Kollision, Drehen, Reihen, Punkte, Level, Game Over, Neustart, Tastatur + Touch. Festlegen, was das Kind schreibt und was der Lerntrainer liefert, je Lektion. Tests für jede Funktion. | offen | 1 Sitzung |
-| 3 Sichere Umgebung fertig | Ablauf-API für Knöpfe/Tasten/Takt im Worker, Bild pro Takt, Tastatur-Ereignisse (`document.addEventListener` nachgebildet), CSP auch als HTTP-Header, optional Sandbox-iframe auf eigener Site (eigener Prozess), volle Testreihe inkl. Safari auf echten Geräten | offen | 1–1,5 Sitzungen + Gerätetest durch Pablo |
+| **1 Interaktiver Prototyp** | `/coding/` mit Lektion 1 + 2, Editor, Ausführen, Live-Spiel, Fehler in drei Arten, Handy/Tablet/Desktop, KI simuliert, Karte in der Schüler-App, Grund-Sicherheitstests; danach korrigiert nach Gutachten A und B (Sandbox gehärtet, drei Angriffe als Tests, Texte, Freigabe der Hilfestufen) | **erledigt – wartet auf Pablos Prüfung** | – |
+| 2 Fertiges Referenzspiel | **Als Nächstes** (Empfehlung B). Einstieg „Das baust du“ mit dem laufenden Spiel, Lektion 2 mit Bewegung, Belohnungen des Lerntrainers (Punkte/Sticker bzw. Level) anbinden. Das ganze Spiel als „Musterlösung“ in Kinder-Schreibweise: Spielschleife, Kollision, Drehen, Reihen, Punkte, Level, Game Over, Neustart, Tastatur + Touch. Festlegen, was das Kind schreibt und was der Lerntrainer liefert, je Lektion. Tests für jede Funktion. | offen | 1 Sitzung |
+| 3 Sichere Umgebung fertig | Ablauf-API für Knöpfe/Tasten/Takt im Worker, Bild pro Takt, Tastatur-Ereignisse (`document.addEventListener` nachgebildet), CSP auch als HTTP-Header mit `frame-ancestors 'none'`, **Sandbox-iframe auf eigener Site (Launch-Bedingung, E7)**, volle Testreihe inkl. WebKit, Firefox und Safari auf echten Geräten | offen | 1,5 Sitzungen + Gerätetest durch Pablo + Domain-Kauf |
 | 4 Lektionen 3–10 | 8 Lektionen: Texte, Visualisierungen (Funktionsaufruf-Spur, Takt/Millisekunden, Bedingung wahr/falsch, Matrix ↔ Stein, Reihen-Animation), Herausforderungen mit Verhaltensprüfungen, Gegenlesen durch unabhängige Prüfer | offen | 3–4 Sitzungen |
-| 5 KI-Tutor | `frag` art `code`, `systemCode` mit 5 Hilfestufen, Schalter `coding`, Quote, Verbrauch, Tests (Pädagogik, Datenschutz, Grenzen, Kosten) | offen | 1 Sitzung |
+| 5 KI-Tutor | `frag` art `code`, `systemCode` mit 5 Hilfestufen (Freigabe von Stufe 4/5 auch serverseitig), Schalter `coding`, Quote, Verbrauch, Bereinigung persönlicher Angaben (E10), Klasse serverseitig (E11), Tests (Pädagogik, Datenschutz, Grenzen, Kosten) | offen | 1 Sitzung |
 | 6 Fortschritt und Export | optionale Synchronisierung übers Konto, Datei „Spiel herunterladen“ (eine HTML-Datei), eigener Export-Sicherheitstest | offen | 1 Sitzung |
 | 7 Weihnachts-Landingpage + Gutschein-Ablösung | siehe unten | offen | 1,5 Sitzungen |
 | 8 Unabhängige Qualitätssicherung | simulierte Prüfer je Lektion, axe (WCAG), Geräte, Tastatur/Touch, KI-Qualität; **getrennt davon** ein Test mit echten Kindern | offen | 1 Sitzung + Kindertest |
 
-**Summe:** etwa 9,5–11 Sitzungen. Einschließlich Prüfrunden mit Pablo sind das realistisch 2–3 Wochen.
+**Summe:** etwa 10–11 Sitzungen. Einschließlich Prüfrunden mit Pablo sind das realistisch 2–3 Wochen.
 
 **Ehrliche Einschätzung zum Termin:** Die Weihnachtsferien beginnen in Hessen um den 22./23.12. Alle 10 Lektionen, KI, Export, Landingpage und eine saubere Sicherheitsprüfung bis dahin sind sehr knapp. Unser Vorschlag zur Entscheidung durch Pablo: Zum Ferienbeginn starten die **Lektionen 1–5 + KI + Landingpage**. Die Lektionen 6–10 und der Export folgen während der Ferien jeweils als Paket. Dann haben die Kinder nach der Ferienmitte ein spielbares fertiges Spiel. Voraussetzung bleibt: kein Launch ohne Sicherheitstest, Safari eingeschlossen.
 

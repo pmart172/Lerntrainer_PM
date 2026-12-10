@@ -29,36 +29,48 @@ Handy: eine Symbolleiste mit ⇥ ( ) { } [ ] ; = < > + − " ' . , : # ↶ ↷. 
 1. **Worker:** kein DOM, kein `localStorage`/`sessionStorage`, keine Cookies, kein `parent`/`top`. Token und Supabase-Daten liegen nur im Hauptthread und werden nie an den Worker geschickt.
 2. **Sperren vor dem Kindercode, fail closed:** Entfernt werden `fetch`, XHR, WebSocket/-Stream, EventSource, WebTransport, `importScripts`, IndexedDB, Caches, BroadcastChannel, `navigator` (Locks, Storage/OPFS), Worker/SharedWorker, WebAssembly, `postMessage` (für das Kind), `close` und weitere. Sie werden in der ganzen Prototyp-Kette gelöscht und als undefinierte, nicht änderbare Eigenschaften neu gesetzt. Ist danach noch etwas da, läuft **nichts** („sperre“). Warum BroadcastChannel und Locks: supabase-js nutzt beide für die Anmeldung über Tabs hinweg. Ohne Sperre könnte fremder Code andere Tabs stören.
 3. **Strenge CSP** als Meta-Tag. Der Blob-Worker erbt sie, das ist gemessen: `default-src 'none'; script-src 'self'; connect-src 'self' <Supabase>; worker-src blob:` … Damit sind `import('https://…')`, `eval`/`Function` und fremde Verbindungen blockiert. Sie gilt nur im Build, der Dev-Server bleibt ohne.
-4. **Wachhund:** Ping alle 200 ms. Ohne Antwort nach 1,5 s folgt `terminate()`; das gilt vor und nach „bereit“, also auch für Zeitgeber und async-Schleifen. Danach erscheint eine verständliche Meldung, und beim nächsten Lauf startet ein neuer Worker. Dreimal hintereinander mit „Live“ → Live schaltet sich ab (Schutz gegen wiederholte Last).
-5. **Größengrenzen:** Listen, `Array.from`, Typed Arrays und `ArrayBuffer` sind auf 1 Mio. Einträge begrenzt, ebenso jede Array-Methode auf zu langen Listen. Grund (gemessen): Ein einziger Befehl wie `new Array(2**31).fill(0)` lässt in Chromium den **ganzen Tab** abstürzen. Der Wachhund kann einen einzelnen nativen Befehl nicht unterbrechen. Höchstens 20 Zeitgeber, mindestens 16 ms, das Kind kann nur eigene löschen. `console.log` ist auf 60 Zeilen × 300 Zeichen begrenzt.
-6. **Jede Nachricht wird geprüft** (`werte.js`). Es gibt feste Typen, Tiefe ≤ 3, Listen ≤ 40, Objekte ≤ 16 Schlüssel, Texte ≤ 200 Zeichen, kein `__proto__`/`constructor`, Namen als Bezeichner. Alles andere wird verworfen. Farben kommen nur als geprüfter Hex-Wert weiter. Texte setzt die App nur mit `textContent`, nie als HTML.
-7. **Verdrängte Läufe** melden „abgebrochen“. So hängt „Prüfen“ nicht, wenn „Live“ dazwischenkommt (im Test gefunden und behoben).
+4. **Kein Zugang zur Laufzeit aus dem Kindercode** (seit d85af5f, nach Bewertung B). Der Code läuft in `const __lt_api = (function () { "use strict"; <Code>; return {get, set}; })();`. Die Laufzeit liest die Werte erst danach in einem Zeitgeber. Während der Kindercode läuft, steht `__lt_api` noch in der TDZ und ist darum nicht erreichbar. Ein globales `__LT_` gibt es nicht mehr. Fehler auf oberster Ebene fängt der `error`-Listener des Workers.
+5. **Wachhund:** Ping alle 200 ms. Als Lebenszeichen zählt **nur ein `pong`** mit einer Nummer, die wir selbst geschickt haben. Andere Nachrichten zählen nicht.
+   - Nach „start“ beendet `terminate()` den Worker, wenn 1,5 s kein pong kommt; vor „start“ nach 4 s. Das gilt auch für Zeitgeber und async-Schleifen.
+   - Danach erscheint eine verständliche Meldung, und beim nächsten Lauf startet ein neuer Worker.
+   - Mehr als 300 Nachrichten pro Sekunde → `terminate()` (Bremse gegen Fluten).
+   - Dreimal hintereinander gestoppt mit „Live“ → Live schaltet sich ab.
+6. **Drosseln:** Der Worker meldet höchstens einen Fehler je 300 ms und 10 je Lauf. Nach 30 Fehlern hält er alle Zeitgeber an und schickt „Halt“ mit Erklärung. Die App baut die Anzeige höchstens alle 250 ms neu.
+7. **Sicherer Start:** Vor jedem Lauf von eigenem Code speichert die App den Merker `lauf = 'laeuft'`. Endete der letzte Lauf nicht sauber (Endlosschleife, Absturz des Tabs), startet der Code beim nächsten Öffnen **nicht** von selbst. Das Spielfeld zeigt dann „Noch nicht ausgeführt“, die Box erklärt es, und „Ausführen“ startet bewusst.
+8. **Größengrenzen:** Listen, `Array.from`, Typed Arrays und `ArrayBuffer` sind auf 1 Mio. Einträge begrenzt, ebenso jede Array-Methode auf zu langen Listen. Grund (gemessen): Ein einziger Befehl wie `new Array(2**31).fill(0)` lässt in Chromium den **ganzen Tab** abstürzen. Der Wachhund kann einen einzelnen nativen Befehl nicht unterbrechen. Höchstens 20 Zeitgeber, mindestens 16 ms, das Kind kann nur eigene löschen. `console.log` ist auf 60 Zeilen × 300 Zeichen begrenzt.
+9. **Jede Nachricht wird geprüft** (`werte.js`). Es gibt feste Typen, Tiefe ≤ 3, Listen ≤ 40, Objekte ≤ 16 Schlüssel, Texte ≤ 200 Zeichen, kein `__proto__`/`constructor`, Namen als Bezeichner. Alles andere wird verworfen. Farben kommen nur als geprüfter Hex-Wert weiter. Texte setzt die App nur mit `textContent`, nie als HTML.
+10. **Verdrängte Läufe** melden „abgebrochen“. So hängt „Prüfen“ nicht, wenn „Live“ dazwischenkommt (im Test gefunden und behoben).
 
 **Prüfungen gegen Schummeln:** Die Herausforderungen werden aus den geprüften Werten im Hauptthread bewertet. Das Kind kann keine Nachricht fälschen, weil `postMessage` gesperrt ist. Fortschritt gibt es ohnehin nur auf dem Gerät, ohne Credits und ohne Server.
 
 ## 4. Sicherheitstests (automatisch, Playwright gegen den Build, Chromium)
-`node test/e2e-coding-sicherheit.cjs`, alles grün am 10.12.2026:
+`node test/e2e-coding-sicherheit.cjs`, alles grün am 10.12.2026 (Stand d85af5f):
 
 | Test | Ergebnis |
 |---|---|
-| `while(true){}` | nach 1,7–1,9 s gestoppt, Seite antwortete währenddessen in 8–18 ms |
-| `for(;;)` | nach 1,8–1,9 s gestoppt, Antwort 10–14 ms |
-| async-Schleife (`while(true) await null`, hängt **nach** „bereit“) | nach 1,8–2,4 s gestoppt und gemeldet, Antwort 12–49 ms (vor dem Fix: still beendet, ohne Meldung) |
-| Zeitgeber-Kette + Schleife | nach 1,7–1,9 s gestoppt |
+| `while(true){}`, `for(;;)` | nach 1,9–2,1 s gestoppt, Seite antwortete währenddessen in ≤ 33 ms |
+| async-Schleife (`while(true) await null`, hängt **nach** dem Start) | nach 2,1 s gestoppt und gemeldet, Antwort ≤ 48 ms |
+| Zeitgeber-Kette + Schleife | nach 1,9 s gestoppt |
+| `console.log`-Flut in einer Schleife | nach 2,0 s gestoppt, Antwort ≤ 88 ms |
 | Neustart danach | neuer Worker, Code läuft wieder |
 | 3 Endlosschleifen mit Live | Live schaltet sich ab |
-| 20 Zugriffe: fetch, XHR, WebSocket, EventSource, importScripts, IndexedDB, Caches, BroadcastChannel, Locks, OPFS, localStorage, sessionStorage, document, parent, top, Worker, postMessage, eval, Function, WebAssembly | alle blockiert |
+| 23 Zugriffe: fetch, XHR, WebSocket, EventSource, importScripts, IndexedDB, Caches, BroadcastChannel, Locks, OPFS, localStorage, sessionStorage, document, parent, top, Worker, postMessage, eval, Function, WebAssembly, `__LT_`, `self.__LT_`, `__lt_api` | alle blockiert |
 | `import('http://…')` | blockiert; der Angriffs-Server bekam **0** Anfragen |
-| `new Array(2**31).fill(0)`, `length = 2**31; fill`, `Array.from({length: 2**30})`, `new Float64Array(2**30)`, Text verdoppeln | abgelehnt mit Zeile 17 und Erklärung, Tab lebt |
+| `new Array(2**31).fill(0)`, `length = 2**31; fill`, `Array.from({length: 2**30})`, `new Float64Array(2**30)`, Text verdoppeln | abgelehnt mit Code-Zeile und Erklärung, Tab lebt |
 | Schleife füllt Speicher (100 000er-Listen) | vom Wachhund gestoppt, Tab lebt |
 | 25 Zeitgeber | abgelehnt (höchstens 20) |
+| **Angriff 1 aus B:** Flut über die Laufzeit (`__LT_.fehler` in `while(true)`) | `__LT_` gibt es nicht → ReferenceError nach 0,5 s, Seite antwortete in 30 ms (vorher: Tab abgestürzt) |
+| **Angriff 2 aus B:** `setInterval(() => { throw … }, 16)` | gedrosselt, nach 30 Fehlern angehalten und erklärt, Seite antwortete in ≤ 31 ms (vorher: über 3 s unbedienbar) |
+| **Angriff 3 aus B:** Neuladen nach Endlosschleife bzw. nach Absturz mitten im Lauf | sicherer Start: nur der Startcode läuft, Seite antwortete in 37 ms (vorher: bei jedem Öffnen eingefroren) |
 | 22 bösartige Nachrichten (falsche Typen, zu groß, `__proto__`, zu tief, HTML-Typ …) | alle verworfen, gültige angenommen |
-| `<img onerror>`/`<script>` im Spielnamen und in `console.log` | nur als Text angezeigt, nichts ausgeführt |
+| `<img onerror>`/`<script>` im Spielnamen, in der Tafel und in `console.log` | nur als Text angezeigt, nichts ausgeführt |
 
 **Noch nicht getestet / Restrisiken:**
 - **Safari/WebKit** konnte im Container nicht laufen (keine WebKit-Abhängigkeiten). Ein Test auf iPhone und iPad ist Pflicht vor dem Launch.
-- **Speicher:** Eine Schleife, die sehr schnell sehr große Blöcke anlegt, kann in den 1,5 s bis zum Stopp mehrere hundert MB belegen. In Chromium haben wir keinen Absturz gesehen, eine Garantie ist das nicht. Härtung in Inkrement 3: Der Sandbox-Worker läuft in einem iframe auf einer **eigenen Site**, z. B. `sandbox-lerntrainer.app`. Chrome legt es mit Site Isolation in einen eigenen Prozess; ein Absturz träfe dann nur das Spiel, nicht die App.
-- Die CSP steht im Meta-Tag. Für die Produktion sollte sie zusätzlich als HTTP-Header kommen (`.htaccess`), dann auch mit `frame-ancestors`.
+- **Speicher:** Eine Schleife, die sehr schnell sehr große Blöcke anlegt, kann in den 1,5 s bis zum Stopp mehrere hundert MB belegen. In Chromium haben wir keinen Absturz gesehen, eine Garantie ist das nicht.
+- **Launch-Bedingung: eigene Adresse für die Sandbox** (nach Bewertung B, nur dokumentiert, noch nicht gebaut). Der Sandbox-Worker läuft dann in einem `sandbox`-iframe auf einer **eigenen Site**, z. B. `sandbox-lerntrainer.app`. Chrome legt es mit Site Isolation in einen eigenen Prozess; ein Absturz träfe nur das Spiel, nicht die App und nicht `lt-device`. Bau in Inkrement 3, Entscheidung zur Adresse in E7.
+- Die CSP steht im Meta-Tag. Für die Produktion kommt sie zusätzlich als HTTP-Header (`.htaccess`), dann mit `frame-ancestors 'none'` (Inkrement 3). Mit der echten KI erlaubt `connect-src` Supabase; das erbt auch der Worker, er hat aber kein `fetch` (gesperrt) und kein Token.
+- **Firefox und WebKit** fehlen im Sicherheitstest (nicht im Container). Beide gehören vor dem Launch in die Testreihe.
 - Der **Export** (Inkrement 6) muss eigens geprüft werden: Die exportierte Datei läuft ohne Sandbox im Browser des Kindes. Sie darf deshalb nur den Code des Kindes und unsere Laufzeit enthalten, keine Tokens und keine Daten.
 - **Kein Launch ohne Sicherheitstest** (Spec 14). Die volle Testreihe kommt in Inkrement 3, eine externe Prüfung empfehlen wir.
 
@@ -68,7 +80,10 @@ Gespeichert wird in `localStorage` unter `lt-coding:v1`: je Lektion Code, letzte
 - Die Karte in der Schüler-App liest nur, wie viele Lektionen fertig sind.
 
 ## 6. KI-Tutor – Plan für die Server-Seite (Inkrement 5)
-**Heute (Prototyp):** Panel wie in den Übungen. Ab 900 px sitzt der Knopf im Kopf, darunter als „Fragen“ in der Ansichtsleiste. Die Chips sind „Gib mir einen Tipp“ bzw. „Noch ein Tipp“, „Was bedeutet diese Fehlermeldung?“ (nur bei einem Fehler) und die Fragen der Lektion. Vorgeschlagener Code wird **nie** von selbst übernommen. „Vorschlag ansehen“ zeigt, was ersetzt oder eingefügt würde (Zeilen, alt/neu). Erst „Übernehmen“ ändert den Code, rückgängig mit ↶. Lückenbeispiele (`#______`) lassen sich nicht übernehmen. Ohne Server antwortet eine **Simulation**; sie ist als „Vorschau: simuliert“ gekennzeichnet.
+**Heute (Prototyp):** Panel wie in den Übungen. Ab 900 px sitzt der Knopf im Kopf, darunter als „Fragen“ in der Ansichtsleiste. Die Chips sind „Gib mir einen Tipp“ bzw. „Noch ein Tipp“, „Was bedeutet diese Fehlermeldung?“ (nur bei einem Fehler) und die Fragen der Lektion. Vorgeschlagener Code wird **nie** von selbst übernommen. „Vorschlag ansehen“ zeigt, was ersetzt oder eingefügt würde (Zeilen, alt/neu). Erst „Übernehmen“ ändert den Code, rückgängig mit ↶. Lückenbeispiele (`#______`) lassen sich nicht übernehmen.
+- **Freigabe der Hilfestufen** (seit d85af5f, nach Bewertung B): Stufe 4 (Teilbeispiel) gibt es erst nach einer nicht bestandenen eigenen Prüfung, Stufe 5 (ganze Lösung) nach zwei. Eine ganze Lösung lässt sich nie übernehmen, nur abschreiben. Der Server soll das in Inkrement 5 mit `hilfestufe` + `fehlversuche` noch einmal prüfen.
+- Ohne Server antwortet eine **Simulation**. Sie ist als „Vorschau: simuliert“ gekennzeichnet und setzt die Werte aus dem Code des Kindes ein.
+- Ab 900 px sitzt das Panel rechts angedockt; die Spalten rücken zur Seite, nichts wird verdeckt.
 
 **Anfrage** an die Edge Function `frag` (`src/frag.js`, gleiches Stream-Format):
 ```
@@ -77,6 +92,7 @@ Gespeichert wird in `localStorage` unter `lt-coding:v1`: je Lektion Code, letzte
 ```
 `kontext` (≤ 6 000 Zeichen; gemessen: 1 290 Zeichen in Lektion 1) enthält: Kurs, Lektion und Ziel, Konzepte, den aktuellen Schritt, den Text der Herausforderung, den letzten Prüfstand (was erfüllt ist und was nicht), die letzte Meldung (Art, Zeile, Original, Erklärung) und den **relevanten Code ≤ 4 000 Zeichen** mit Zeilennummern. Bei längerem Code nimmt der Kontext ein Fenster um die Fehlerzeile bzw. die Aufgaben-Zone.
 **Nicht** dabei sind: Namen (das Gerät ersetzt den Vornamen durch `{name}`, der Server noch einmal per `ki_kind(token)`), Token im Text, Elterndaten und anderer Code als der des Kindes.
+**Offen (E10):** Weitere persönliche Angaben, die ein Kind in den Code schreibt (z. B. Nachname oder Schule im `spielname`), bereinigt heute niemand. Bevor die echte KI läuft, legen wir eine Regel fest und setzen sie auf dem Server um (Inkrement 5).
 
 **Server (Inkrement 5):**
 - `frag` bekommt die art `code` und einen eigenen System-Prompt `systemCode` mit den **5 Hilfestufen**: 1 Konzept erklären → 2 kleiner Hinweis → 3 die Zeile oder Stelle nennen → 4 Teilbeispiel mit Lücke → 5 vollständige Lösung erklären, nur nach genug angeleiteter Hilfe (Stufe vom Gerät plus Zahl der Versuche). Code-Vorschläge nur in ```js-Blöcken, mit Begründung. Den ganzen Kurs schreibt die KI nie. Alter 12–15, Schutzsatz wie bei den anderen Arten.
