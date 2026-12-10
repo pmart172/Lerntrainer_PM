@@ -15,7 +15,7 @@ Ein neues, kostenloses Zusatzfach im Lerntrainer: Kinder ab Klasse 7 lernen echt
 | Inkrement | Status | Nachweis |
 |---|---|---|
 | 0 Machbarkeit und Architektur | ✅ erledigt 10.12.2026 | 02-architektur-sicherheit.md, 03-roadmap-kosten.md |
-| 1 Interaktiver Prototyp (Lektion 1 + 2) | ✅ gebaut 10.12.2026 · ⏳ **Prüfung durch Pablo** | learntrainer `coding-lab`: 7b9ccac, 095fdf7, f0c57cf, d85af5f (Korrekturen nach Gutachten A und B, siehe 05); prototyp/; Tests grün |
+| 1 Interaktiver Prototyp (Lektion 1 + 2) | ✅ gebaut 10.12.2026 · ⏳ **Prüfung durch Pablo** | learntrainer `coding-lab`: 7b9ccac, 095fdf7, f0c57cf, d85af5f, 8249bee (Korrekturen nach Gutachten A und B, siehe 05); prototyp/; Tests grün |
 | 2 Fertiges Referenzspiel | offen | – |
 | 3 Sichere Umgebung fertig (inkl. Safari, **eigene Sandbox-Adresse**) | offen, Grundtests und die drei Angriffe aus B grün | `test/e2e-coding-sicherheit.cjs` |
 | 4 Lektionen 3–10 | offen (Gerüst steht) | `src/coding/kurse/block-challenge.js` |
