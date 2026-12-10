@@ -133,6 +133,7 @@ Je Lektion: Konzept · Kind schreibt · Lerntrainer liefert · Herausforderung m
   - **Neu (Inkrement 2):** „▼ Fallen lassen“ im Spiel. Der Lerntrainer lässt den Stein Feld für Feld fallen, und y zählt sichtbar hoch (`stein.y = stein.y + 1`), bis er unten auf einem Block oder am Boden liegt. Danach steht er wieder dort, wo der Code des Kindes ihn hinsetzt.
   - Ändert das Kind x oder y (Live), gleitet der Stein Feld für Feld an die neue Stelle.
   - Beides ist eine Vorschau auf Lektion 5 und ausdrücklich „vom Lerntrainer“.
+- **Hinweise gestuft (10.12.2026):** Liegt der Stein außerhalb, meldet die Live-Meldung vor dem ersten Prüfen nur „außerhalb des Spielfelds“, ohne Bereich. Nach dem ersten nicht bestandenen Prüfen erklärt die Rückmeldung das Prinzip (Zählen ab 0, die letzte Spalte ist eins kleiner als `spalten`) ohne Zahl. Den Bereich mit Zahlen gibt es erst nach dem zweiten nicht bestandenen Prüfen.
 - **Meilenstein:** Mein erster Spielstein.
 
 ### Lektion 3 – Bring deinen Spielstein in Bewegung
@@ -140,7 +141,8 @@ Je Lektion: Konzept · Kind schreibt · Lerntrainer liefert · Herausforderung m
 - **Lerntrainer liefert (`neu`):**
 ```js
 // Lektion 3 – Bring deinen Spielstein in Bewegung
-// Der Stein startet oben in der Mitte. Math.floor rundet ab: 9 / 2 = 4,5 → 4.
+// Der Stein startet oben in der Mitte. 9 / 2 ergibt 4.5 (Kommazahlen schreibt
+// JavaScript mit Punkt) – Math.floor rundet ab, auf 4.
 stein.x = Math.floor(spalten / 2);
 stein.y = 0;
 
@@ -165,9 +167,9 @@ function nachLinks() {
 - **Kind schreibt:** den Rumpf von `nachLinks()`, z. B. `bewege(-1, 0);`. Profi: eine eigene Funktion mit Parameter, `nachLinksUm(n)`, die den Stein n Felder nach links schiebt.
 - **Herausforderung:** „Bring den Stein auch nach links.“ Prüfung im Prüfmodus:
   - Pflicht `funktion`: `nachLinks` ist eine Funktion.
-  - Pflicht `links`: mit `stein` = {x: 5, y: 0} zweimal `nachLinks()` → x = 4, dann 3; y bleibt 0. Das zählt für jede Schreibweise: `bewege(-1, 0)`, `stein.x = stein.x - 1`, `stein.x -= 1`, `stein.x--`.
-  - Pflicht `rechts`: `nachRechts()` → x + 1 (nichts kaputt gemacht).
-  - Profi `parameter`: `nachLinksUm(3)` bei x = 7 → 4, y bleibt.
+  - Pflicht `links`: Der Lerntrainer setzt den ganzen `stein` = {x: 5, y: 3, farbe: "#ffffff"} und ruft dreimal `nachLinks()` → x = 4, 3, 2; y bleibt 3, die Farbe bleibt. Das zählt für jede Schreibweise: `bewege(-1, 0)`, `stein.x = stein.x - 1`, `stein.x -= 1`, `stein.x--`. (Mit y = 0 bestanden auch `stein.y = 0;` oder ein neues Objekt ohne Farbe – Prüfer 10.12.2026.)
+  - Pflicht `rechts`: von x 5, y 3 → `nachRechts()` → x 6, y 3 (nichts kaputt gemacht; der Stein wird dafür frisch gesetzt).
+  - Profi `parameter`: `nachLinksUm(3)` bei x 7, y 3 → x 4 und `nachLinksUm(1)` bei x 2 → x 1 (eine feste 3 besteht nicht); y bleibt 3. Jeder Aufruf wird einzeln bewertet, das Ziel immer vollständig genannt.
 - **Visualisierung:** Funktionsaufruf-Spur. Im Spiel gibt es Knöpfe `nachLinks()` und `nachRechts()`, die die Funktion im laufenden Spiel aufrufen. Darunter erscheint jede Zeile: `nachLinks() → bewege(-1, 0) → stein.x: 5 → 4`. Ohne Rand verlässt der Stein das Feld; dann ist er als Geist mit rotem Rahmen am Rand zu sehen. Das leitet zu Lektion 6 über.
 - **Meilenstein:** Mein Stein bewegt sich.
 
@@ -621,7 +623,7 @@ Sie laufen im Prüfmodus mit virtueller Uhr und festem Zufall. Jeder Test setzt 
 | 16 | `neustart` | Enter oder Knopf `neustart` → alles auf Anfang, das Spiel läuft wieder |
 | 17 | `touch` | Knöpfe `links`, `rechts`, `drehen`, `runter` wirken wie die Tasten |
 
-Die Musterlösung besteht alle 17. Der Test des Plans setzt außerdem Lektion 1–10 nacheinander zusammen und prüft:
+In `spiel.js` sind es 19 Einzeltests: Zeile 3 und 4 sind je zwei (`links`, `rechts`, `wandLinks`, `wandRechts`). `ganzRunter` ist optional – fehlt die Leertaste, zählt er nicht als Fehler. Tasten kommen als `keydown` (mit `typ`); `keyup` läuft nur durch, wenn das Kind darauf hört. Die Musterlösung besteht alle 19, und zwölf absichtlich kaputte Fassungen fallen je bei ihrem Test durch (`test/e2e-coding-spiel.cjs`). Der Test des Plans setzt außerdem Lektion 1–10 nacheinander zusammen und prüft:
 - Der **Startcode** jeder Lektion läuft ohne Fehler.
 - Die Pflicht-Kriterien schlagen mit dem Startcode fehl, wo das Kind noch etwas schreiben muss.
 - Mit der Lösung der Zonen bestehen sie.
