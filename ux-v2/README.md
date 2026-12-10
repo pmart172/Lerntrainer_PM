@@ -7,9 +7,9 @@ Ein Commit je Schritt. **Nichts geht live, bis Pablo „merge“ sagt** – nur 
 |---|---|---|---|
 | I1 | Navigation: Eltern-Tabs + Seitenleiste ab 1100 px, Seiten Übungsblöcke / Fortschritt / Konto; Schüler-App-Leiste mit „Fragen“ in der Mitte, Seiten Lernen / Fortschritt / Profil | c83cd90 | fertig |
 | I2 | Heute: Eltern (Entscheidungen → Kinder → Als Nächstes → Woche → Abo), Kind (Bild in der Lernkarte) | 31e007f | fertig |
-| I3 | Lernen und Hilfe in der Mitte nachschärfen | – | in Arbeit |
-| I4–I6 | Hausaufgaben-Einstieg, Wunsch-Formular, Eltern-Formular (Zustand, „Anderes Fach“) | – | offen |
-| I7 | Fortschritt ohne „sicher“-Sprache | – | offen |
+| I3 | Lernen: Wünsche in der Hilfe statt zweiter Karte | 137611c | fertig |
+| I4–I6 | Hausaufgabe fragt zuerst „Wobei?“; Wunsch mit Ziel zuerst; Neuer Block mit Kind-Wahl, Fach-Auswahl, Zusammenfassung | f78cb9e, 4b7872b, 27cec1a | fertig |
+| I7 | Fortschritt ohne „sicher“-Sprache | – | in Arbeit |
 | I8 | Looks, eigenes Design und Welten in der neuen Leiste | – | offen |
 | I9 | Konto, leere Zustände, Einstieg | – | offen |
 | I10 | Ganzer Regressionslauf | – | offen |
