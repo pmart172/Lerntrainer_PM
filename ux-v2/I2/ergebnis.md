@@ -14,3 +14,6 @@ e2e-ux, -design-eltern (neu: Wunsch nur einmal, erster Eintrag, ohne €), -desi
 
 ## Bilder
 `eltern-heute.jpg` (390 hell/dunkel), `eltern-heute-1440.jpg` (1440 und 768), `kind-heute.jpg` (Fußball-Design, Arcade, Rechner).
+
+## Nachtrag 10.12.2026 – eigene Designs zurück wie vorher
+Pablo: „The previous themes stay in the same level of quality, right? – The ones Daniel and Luis have“. Das Bild in der Lernkarte war schwächer (Begrüßung in Heft-Gelb, Bild erst unter dem ersten Bildschirm, Poster ohne Titelkarte). Zurückgenommen: eigene Designs zeigen auf der Startseite wieder das Banner bzw. Poster wie vor UX V2 (Commit auf `ux-v2` nach 4260987). Vergleich vorher/nachher ist pixelgleich bis auf die neue Leiste unten.
