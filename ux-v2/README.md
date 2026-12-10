@@ -6,8 +6,8 @@ Ein Commit je Schritt. **Nichts geht live, bis Pablo „merge“ sagt** – nur 
 | Schritt | Inhalt | Commit | Stand |
 |---|---|---|---|
 | I1 | Navigation: Eltern-Tabs + Seitenleiste ab 1100 px, Seiten Übungsblöcke / Fortschritt / Konto; Schüler-App-Leiste mit „Fragen“ in der Mitte, Seiten Lernen / Fortschritt / Profil | c83cd90 | fertig |
-| I2 | Eltern-Heute: Entscheidungen → Kinder-Karten → Als Nächstes → Woche → Abo | – | in Arbeit |
-| I3 | Lernen und Hilfe in der Mitte nachschärfen | – | offen |
+| I2 | Heute: Eltern (Entscheidungen → Kinder → Als Nächstes → Woche → Abo), Kind (Bild in der Lernkarte) | 31e007f | fertig |
+| I3 | Lernen und Hilfe in der Mitte nachschärfen | – | in Arbeit |
 | I4–I6 | Hausaufgaben-Einstieg, Wunsch-Formular, Eltern-Formular (Zustand, „Anderes Fach“) | – | offen |
 | I7 | Fortschritt ohne „sicher“-Sprache | – | offen |
 | I8 | Looks, eigenes Design und Welten in der neuen Leiste | – | offen |
