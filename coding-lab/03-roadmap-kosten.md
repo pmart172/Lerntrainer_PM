@@ -10,7 +10,7 @@ Stand 10.12.2026. Die Schätzungen beruhen auf dem echten Repo und dem Prototyp.
 | 2 Fertiges Referenzspiel | **Als Nächstes** (Empfehlung B). Einstieg „Das baust du“ mit dem laufenden Spiel, Lektion 2 mit Bewegung, Belohnungen des Lerntrainers (Punkte/Sticker bzw. Level) anbinden. Das ganze Spiel als „Musterlösung“ in Kinder-Schreibweise: Spielschleife, Kollision, Drehen, Reihen, Punkte, Level, Game Over, Neustart, Tastatur + Touch. Festlegen, was das Kind schreibt und was der Lerntrainer liefert, je Lektion. Tests für jede Funktion. | offen | 1 Sitzung |
 | 3 Sichere Umgebung fertig | Ablauf-API für Knöpfe/Tasten/Takt im Worker, Bild pro Takt, Tastatur-Ereignisse (`document.addEventListener` nachgebildet), CSP auch als HTTP-Header mit `frame-ancestors 'none'`, **Sandbox-iframe auf eigener Site (Launch-Bedingung, E7)**, volle Testreihe inkl. WebKit, Firefox und Safari auf echten Geräten | offen | 1,5 Sitzungen + Gerätetest durch Pablo + Domain-Kauf |
 | 4 Lektionen 3–10 | 8 Lektionen: Texte, Visualisierungen (Funktionsaufruf-Spur, Takt/Millisekunden, Bedingung wahr/falsch, Matrix ↔ Stein, Reihen-Animation), Herausforderungen mit Verhaltensprüfungen, Gegenlesen durch unabhängige Prüfer | offen | 3–4 Sitzungen |
-| 5 KI-Tutor | `frag` art `code`, `systemCode` mit 5 Hilfestufen (Freigabe von Stufe 4/5 auch serverseitig), Schalter `coding` + `coding_frei`, Quote (40/Tag, 150/Kurs, 3 000/Tag gesamt, Besucher 10/Tag in Lektion 1–2), Verbrauch `code`/`code_frei`, Bereinigung persönlicher Angaben (E10), Klasse serverseitig (E11), Rechtstexte ohne neue Fassung, Tests (RLS, Funktionen, E2E), Pädagogik-Probe ohne API (`07-ki-probe.md`, nicht unabhängig – vor dem Launch mit zwei Unteragenten und der echten API wiederholen) | **gebaut** auf Branch `cl-ki` (856bb7b), nicht live: Schema, Deploy von `frag` und `PROTOTYP = false` zum Launch | – |
+| 5 KI-Tutor | `frag` art `code`, `systemCode` mit 5 Hilfestufen (Freigabe von Stufe 4/5 auch serverseitig). Grenzen und Schalter wie die anderen Fächer (E6/E1 neu, 18:10/18:15): Kinder über `ki_quota` art `code` mit Tagesbremse, 300 im Monat im Modus abo und Schalter `coding`; Besucher in Lektion 1–2 wie die Probeseiten. Bereinigung persönlicher Angaben (E10), Klasse serverseitig (E11), Rechtstexte ohne neue Fassung, Tests (RLS, Funktionen, E2E). Pädagogik-Probe: eigene Probe und unabhängige Wiederholung (20 Fälle, 0 Fehler), Prompt angepasst (`07-ki-probe.md`); echter API-Lauf steht noch aus | **gebaut** auf Branch `cl-ki` (cacdae9), nicht live: Schema, Deploy von `frag` und `PROTOTYP = false` zum Launch | – |
 | 6 Fortschritt und Export | optionale Synchronisierung übers Konto, Datei „Spiel herunterladen“ (eine HTML-Datei), eigener Export-Sicherheitstest | offen | 1 Sitzung |
 | 7 Weihnachts-Landingpage + Gutschein-Ablösung | siehe unten | offen | 1,5 Sitzungen |
 | 8 Unabhängige Qualitätssicherung | simulierte Prüfer je Lektion, axe (WCAG), Geräte, Tastatur/Touch, KI-Qualität; **getrennt davon** ein Test mit echten Kindern | offen | 1 Sitzung + Kindertest |
@@ -53,7 +53,7 @@ Das passt zur bisherigen Schätzung im Repo („KI etwa 2 ct je Frage“, `docs/
 | wenig | 30 | ≈ 0,30 € |
 | **typisch** | **80** | **≈ 0,80–1,40 €** |
 | viel (fragt bei jedem Schritt) | 200 | ≈ 2,00–3,40 € |
-| Obergrenze mit Deckel 150 Fragen je Kind und Kurs | 150 | ≤ 2,55 € |
+| ~~Obergrenze mit Deckel 150 Fragen je Kind und Kurs~~ – kein eigener Deckel mehr (E6 neu, 18:10); im Modus abo gelten die 300 Fragen je Kind und Monat über alle KI-Bereiche | – | – |
 
 **Für die Kampagne** (kostenlos, Schätzung mit Abbruch: im Mittel 4 von 10 Lektionen, 8 Fragen je Lektion, 1,2 ct je Frage):
 | Kinder, die starten | Fragen | KI-Kosten |
@@ -64,9 +64,10 @@ Das passt zur bisherigen Schätzung im Repo („KI etwa 2 ct je Frage“, `docs/
 
 Sonst entstehen keine laufenden Kosten: Die Sandbox läuft im Browser, und Fortschritt gibt es nur auf dem Gerät. Hosting bleibt IONOS.
 
-**Steuerung:**
-- Schalter `ki_schalter` bereich `coding`.
-- Tagesgrenze je Kind (Vorschlag 40) und ein Tagesdeckel gesamt (Vorschlag 3 000 Fragen ≈ 36 € am Tag).
-- Optional ein Kursdeckel von 150 Fragen je Kind.
+**Steuerung** (seit E6/E1 neu, 10.12.2026, 18:10 und 18:15, wie die anderen KI-Bereiche):
+- Schalter `ki_schalter` bereich `coding` (aus | alle | abo, startet wie `uebungen`).
+- Kinder: dieselbe Tagesbremse wie die Übungen; im Modus abo höchstens 300 Fragen je Kind und Monat, gemeinsam mit Übungen und Hausaufgaben-Hilfe (≈ 3,60 € bei 1,2 ct je Frage).
+- Besucher in Lektion 1–2: wie die Probeseiten (10 je Gerät und Tag, Bremse je IP, Gesamtdeckel `gesamt_seite`, Schalter `frei`).
+- Die früheren Vorschläge (40 am Tag, 3 000 am Tag gesamt, 150 je Kurs) gelten nicht mehr.
 - Ausgabe-Deckel von 1 200 Token je Antwort.
 - Ein eigener Anthropic-Workspace mit Monatslimit ist möglich, z. B. für Besucher über `ANTHROPIC_API_KEY_FREI`, wie heute.
