@@ -26,6 +26,11 @@ Pablo hat die offenen Fragen nicht einzeln beantwortet, sondern freigegeben. Dam
   - **Zum Schluss:** Qualitätssicherung (8).
   - **Freigabe:** Pablo prüft vor dem Launch.
 
+## Entschieden (Pablo, 10.12.2026, 18:13): Testbetrieb vor dem Einschalten
+„The coding lab can go live only without link and non searchable for me to test – only when we remove the Amazon voucher we can switch it on“
+- **Testbetrieb:** `/coding/` ist live, aber versteckt: noindex, `robots.txt`, nicht in Sitemap und `llms.txt`, kein Link, keine Karte in der Schüler-App. Pablo öffnet die Seite direkt auf einem verbundenen Gerät. Die Sandbox darf hier noch ohne eigene Domain laufen.
+- **Einschalten:** gleichzeitig mit der Ablösung des Amazon-Gutscheins. Dann kommen Karte, Links, Indexierung, Landingpage und Lektion 1–2 im freien Bereich dazu. Voraussetzung ist die eigene Sandbox-Domain.
+
 ## Offen – braucht Pablo
 | # | Frage | Optionen | Empfehlung |
 |---|---|---|---|
